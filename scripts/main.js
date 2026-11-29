@@ -55,14 +55,6 @@
     }
   }
 
-  var toneBtn = document.querySelector('[data-tone-next]');
-  if (toneBtn) {
-    toneBtn.addEventListener('click', function () {
-      var rect = toneBtn.getBoundingClientRect();
-      triggerChromaticRipple(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    });
-  }
-
   if (heroStage) {
     heroStage.addEventListener('click', function (e) {
       if (e.target.closest('a, button')) return;
@@ -710,14 +702,14 @@
     }
   });
 
-  // 14. Fail-Closed Quantitative Research Gate Switcher (#background)
+  // 14. Quantitative Backtesting Validation Switcher (#background)
   var gateTabs = document.querySelectorAll('[data-gate-mode]');
   var gateCard = document.querySelector('[data-gate-card]');
   var gateVerdict = document.querySelector('[data-gate-verdict]');
 
   var gateCopy = {
-    strict: 'Fail-closed result: 104 preregistered variants screened across 416 windows and 10,000 block-bootstrap replications. Zero passed eligibility; two apparent PF > 3 setups were rejected with only 5 trades and 1 loss.',
-    naive: 'Naive development window: an unconstrained mechanical setup reached PF ~3.0 in discovery, which fails once purge/embargo gaps, sample-size floors, and data-completeness checks are enforced.'
+    strict: 'Strict validation: 104 preregistered strategy variants screened across 416 windows and 10,000 block-bootstrap runs. Zero cleared eligibility; two apparent PF > 3 setups were rejected because each rested on only 5 trades and 1 loss.',
+    naive: 'Unfiltered backtest: a mechanical setup reached PF ~3.0 in the development window, before chronological holdouts, purge and embargo gaps, minimum sample floors, and data-completeness checks were applied.'
   };
 
   if (gateTabs.length && gateCard && gateVerdict) {

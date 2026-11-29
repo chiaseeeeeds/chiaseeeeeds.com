@@ -1,0 +1,42 @@
+# Lim Chia Wei (chiaseeeeeds)
+
+> Lim Chia Wei is a Singapore-based public policy undergraduate at Nanyang Technological University (NTU) and Enterprise Singapore Global Executive Scholar building human-in-the-loop AI workflows, interactive product prototypes, and brand systems.
+
+## Canonical Profiles
+- Website: https://www.chiaseeeeeds.com/
+- LinkedIn: https://www.linkedin.com/in/chiawei01/
+- GitHub: https://github.com/chiaseeeeeds
+- Instagram: https://instagram.com/chiaseeeeeds/
+- Email: chiaseeeeeds@gmail.com
+- Languages: Native English and Mandarin
+- Location: Singapore
+
+## Core Positioning
+Lim Chia Wei bridges public policy, applied AI workflow prototyping, product design, and communications. His work centres on translating ambiguous, document-heavy human processes into structured human-in-the-loop prototypes, diagnosing extraction and data-mapping failures, running user acceptance testing (UAT), and communicating technical trade-offs clearly to non-technical stakeholders.
+
+## Selected Projects & Live Work Samples
+- Enterprise Singapore AI Policy and Review Workbenches (May to Aug 2026, Policy Intern with AI automation focus): Designed, built, and iteratively tested two internal AI-assisted workbenches end to end for international policy administrative briefings and financial-statement verification support. Early prototypes used GovTech OPUS, Plumber, and Microsoft Power Automate before being rebuilt with TypeScript workflow functions, Supabase storage, OCR extraction, and structured review queues. The final validation suite for the workbench effort recorded 518 automated tests passing across 18 files.
+- MirroCart (May 2026, Self-directed product prototype): https://mirrocart.netlify.app/ - Interactive fashion-shopping prototype built with responsive HTML, CSS, JavaScript, structured outfit/pose state (standing and seated views), and a Supabase waitlist schema.
+- Oero (May 2025, Intervarsity UNGPT-able Challenge Overall Champion): https://oero.netlify.app/ - Led a multidisciplinary team to overall champion with an AI-assisted gamified B2B lead-management CRM SaaS prototype built on Vite, React, TypeScript, Tailwind CSS, and Supabase Postgres with project-based SQL and row-level security.
+- Circles (Jan 2026, AI-assisted product prototype): https://yourcircles.netlify.app/ - Time-zone coordination application built with Next.js 15, React 19, TypeScript, Framer Motion, and Supabase Realtime, featuring a 30-minute overlap engine respecting quiet hours, proposal voting, and Google Calendar / ICS export.
+- Telegram Trading-Card OCR and Catalogue Engine (Apr to May 2026, Self-directed Python build): AI-assisted Python and Supabase workflow combining gpt-4o-mini OCR with a Tesseract fallback, atomic database writes, 19,917 normalised card identities across 172 source files, and a synthetic exact-identifier text-resolver evaluation harness (100 of 100 text cases).
+- Global Startup Fest 2022 Identity and Campaign (2022, Through BUZK): https://www.chiaseeeeeds.com/projects/projects.html - Agency delivery for Ngee Ann Polytechnic and SWITCH Singapore covering an annual-use event logo refined across six iterations, digital poster, eight email newsletters, and fourteen Instagram assets. Also co-designed brand identity guidelines and social content systems for ATO Partners (2021).
+
+## Experience Summary
+- Enterprise Singapore, Policy Intern (AI automation focus), May to Aug 2026: End-to-end internal AI workbench prototyping, legacy project database modernisation with controlled audit states, UAT and defect triage, and regional MSME standards-adoption survey support alongside EY and the Enterprise Singapore project team.
+- Enterprise Singapore, Global Markets Intern (Southeast Asia), May to Aug 2025: Philippines carbon-credit regulation, private-port infrastructure, and offshore-wind market research; decision briefs and 20+ service-provider directory.
+- Worldcoin, Consultant and Community Specialist, Dec 2023 to Nov 2024: Campus market-entry strategy, outreach, and partnership proposals at NTU.
+- Singapore Armed Forces, Media Staff and Trainer (SAF Ammunition Command), Nov 2021 to Aug 2024: Active full-time service through Aug 2023 and completion of outstanding service obligations through Aug 2024. Media team for NDP 2022 and NDP 2023 fireworks committees, media team in-charge for NDP 2024, and editor/lead for command rally and recruitment videos.
+- BUZK, Co-founder, Dec 2020 to Sep 2023: Co-founded a subscription-based design agency serving Ngee Ann Polytechnic, Sanctband Singapore, Antz Latex, Junior Adventures, and Aspiring Property Investors.
+- Enterprise Singapore, Logistics Intern, Jun to Aug 2021: Supported new logistics vertical development and stakeholder engagement.
+- Icebar, Founding Marketer / Marketing Head, Sep 2020 to May 2021: Built brand marketing from the ground up, including an SEO-ready website, 30 marketing collaterals, influencer collaborations, and media coverage.
+- Sohoapp, Marketing Intern, Sep 2020 to Feb 2021: Built content and SEO operations from the ground up, writing 15+ articles, managing an 88-article portfolio and 25 partners, and growing site traffic from 3.7K to 11.6K.
+- Retail Sales Consultant (Huawei and Google retail assignments), Nov 2018 to Sep 2020: Pioneer promoter for in-store Google Experience demonstrations and consultative consumer-technology sales.
+
+## Education & Honours
+- Nanyang Technological University (NTU), Singapore (Aug 2023 to May/Jun 2027): Bachelor of Social Sciences (Honours) in Public Policy and Global Affairs, Minor in Entrepreneurship. Recipient of the Enterprise Singapore Global Executive Scholarship.
+- Bilkent University, Ankara (Jan to May 2026): Exchange semester in Political Science and Government.
+- Ngee Ann Polytechnic (Apr 2018 to Apr 2021): Diploma in Advertising and Public Relations; China Readiness Programme Scholarship and Global Entrepreneurship Innovation Programme Award.
+- School of Science and Technology, Singapore (2013 to 2017): O-Levels with Fundamentals of Electronics.
+- Independent Quantitative Research (Aug 2026): Directed an AI-assisted Python, DuckDB, PyArrow, and MetaTrader 5 historical tick-replay study over 18.6 million recorded XAUUSD bid/ask ticks using chronological holdouts, purge and embargo windows, and 10,000-replication block-bootstrap tests.
+- Distinctions: Intervarsity UNGPT-able Challenge Champion (2025), Competitive Teamfight Tactics ranked around #300 in Southeast Asia (Aug 2026), Crowbar Challenge Second Runner-Up (2019), JENESYS Japan Short Film Competition ASEAN Representative (2018), Edusave Merit Bursary and Skills Award (2021).
