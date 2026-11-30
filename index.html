@@ -47,7 +47,7 @@
           "@id": "https://www.chiaseeeeeds.com/#website",
           "url": "https://www.chiaseeeeeds.com/",
           "name": "Lim Chia Wei (chiaseeeeeds)",
-          "description": "Personal portfolio and interactive work lab of Lim Chia Wei in Singapore.",
+          "description": "Personal portfolio and lens-adaptive broadsheet of Lim Chia Wei in Singapore.",
           "inLanguage": "en",
           "publisher": { "@id": "https://www.chiaseeeeeds.com/#person" }
         },
@@ -58,7 +58,7 @@
           "name": "Lim Chia Wei (chiaseeeeeds)",
           "isPartOf": { "@id": "https://www.chiaseeeeeds.com/#website" },
           "mainEntity": { "@id": "https://www.chiaseeeeeds.com/#person" },
-          "dateModified": "2026-11-29"
+          "dateModified": "2026-12-01"
         },
         {
           "@type": "Person",
@@ -109,35 +109,29 @@
   </script>
 </head>
 
-<body class="tone-3">
+<body>
+  <div class="print-grain" aria-hidden="true"></div>
+  <div class="scroll-filament" data-scroll-filament aria-hidden="true"></div>
   <a class="skip-link" href="#work">Skip to selected work</a>
 
-  <header class="site-header" data-site-header>
-    <div class="container header-inner">
+  <!-- Zero-navbar quiet corner anchors -->
+  <header class="corner-bar" data-corner-bar>
+    <div class="container corner-inner">
       <a class="site-wordmark" href="#top">chiaseeeeeds</a>
-      <div class="header-right">
-        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#background">Background</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>Menu</button>
-      </div>
+      <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open quick index (Command K)">Index &middot; &#8984;K</button>
     </div>
-    <div class="scroll-rail" data-scroll-rail aria-hidden="true"></div>
   </header>
 
+  <!-- Fixed Full-Viewport Dark Curtain with Botanical Phyllotaxis Seed Canvas -->
   <section class="hero-stage" id="top" data-hero-stage aria-label="Introduction">
     <canvas class="seed-canvas" data-seed-canvas aria-hidden="true"></canvas>
     <div class="container hero-content-wrap" data-hero-wrap>
       <div class="hero-inner">
         <h1 class="typer-headline">
-          <span class="typer-prefix">chiaseeeeeds </span><span class="typer-text"
-            data-typer-list="builds AI workflows that hold up;studies public policy at NTU;is an Enterprise SG scholar;loves a good, juicy font;lives in Singapore;digs this dynamic color scheme;won UNGPT-able shipping a CRM;co-founded a design agency called BUZK;plays TFT around #300 in SEA;has traded markets for 7+ years;appreciates you for reading this">builds AI workflows that hold up</span><span class="typer-caret" aria-hidden="true"></span>
+          <span class="typer-prefix">chiaseeeeeds </span><span class="typer-text" data-typer-text>builds AI workflows that hold up</span><span class="typer-caret" aria-hidden="true"></span>
         </h1>
         <p class="available-line">
-          <a class="available-link" href="mailto:chiaseeeeeds@gmail.com">Lim Chia Wei</a>, working across applied AI, public policy, and product prototyping in Singapore.
+          <a class="available-link" href="mailto:chiaseeeeeds@gmail.com">Lim Chia Wei</a>, <span data-hero-subtitle>working across applied AI, public policy, and product prototyping in Singapore.</span>
         </p>
         <nav aria-label="Social links">
           <ul class="social-inline">
@@ -154,6 +148,7 @@
   <div class="curtain-spacer" data-curtain-spacer aria-hidden="true"></div>
 
   <main class="sheet-stack">
+    <!-- Rising Chromatic Broadsheet: Inline Editorial Lens + Real-Artifact Index -->
     <section class="sheet-tone" id="work" aria-labelledby="work-heading">
       <div class="container">
         <div class="peek-bar">
@@ -162,510 +157,241 @@
         </div>
 
         <div class="section-block">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title" id="work-heading">Selected work</h2>
-              <p class="section-sub">Pick any project on the left to explore how it was built and test an interactive schematic on the right.</p>
-            </div>
-            <div class="segmented" role="tablist" aria-label="Filter selected work">
-              <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-filter-group="work" data-filter-value="all">All work</button>
-              <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-filter-group="work" data-filter-value="ai-product">AI and products</button>
-              <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-filter-group="work" data-filter-value="brand-research">Brand and research</button>
-            </div>
+          <h2 class="sr-only" id="work-heading">Selected work</h2>
+
+          <div class="lens-bar">
+            <p class="lens-sentence">
+              Reading Chia Wei's work through a
+              <span class="lens-options" role="group" aria-label="Switch editorial lens">
+                <button class="lens-word" type="button" aria-pressed="true" data-lens-btn="general">General</button><span class="lens-slash" aria-hidden="true">/</span><button class="lens-word" type="button" aria-pressed="false" data-lens-btn="ai">Applied AI</button><span class="lens-slash" aria-hidden="true">/</span><button class="lens-word" type="button" aria-pressed="false" data-lens-btn="policy">Policy</button><span class="lens-slash" aria-hidden="true">/</span><button class="lens-word" type="button" aria-pressed="false" data-lens-btn="brand">Brand</button>
+              </span>
+              lens.
+            </p>
+            <button class="lens-copy-link" type="button" data-copy-lens>Copy page link</button>
           </div>
 
-          <div class="work-workbench">
-            <div class="work-index" role="tablist" aria-label="Choose a project to inspect">
-              <div class="work-row" data-filter-target="work" data-categories="ai-product">
-                <button class="work-btn" type="button" role="tab" aria-selected="true" data-lab-select="esg">
-                  <span class="work-btn-meta">May to Aug 2026, Enterprise Singapore</span>
-                  <span class="work-title-wrap"><span class="work-btn-title">AI Policy Workbenches</span></span>
-                </button>
-              </div>
-              <div class="work-row" data-filter-target="work" data-categories="ai-product">
-                <button class="work-btn" type="button" role="tab" aria-selected="false" data-lab-select="mirrocart">
-                  <span class="work-btn-meta">May 2026, Product prototype</span>
-                  <span class="work-title-wrap"><span class="work-btn-title">MirroCart</span></span>
-                </button>
-              </div>
-              <div class="work-row" data-filter-target="work" data-categories="ai-product">
-                <button class="work-btn" type="button" role="tab" aria-selected="false" data-lab-select="oero">
-                  <span class="work-btn-meta">May 2025, UNGPT-able Champion</span>
-                  <span class="work-title-wrap"><span class="work-btn-title">Oero</span></span>
-                </button>
-              </div>
-              <div class="work-row" data-filter-target="work" data-categories="ai-product">
-                <button class="work-btn" type="button" role="tab" aria-selected="false" data-lab-select="circles">
-                  <span class="work-btn-meta">Jan 2026, Time-zone app</span>
-                  <span class="work-title-wrap"><span class="work-btn-title">Circles</span></span>
-                </button>
-              </div>
-              <div class="work-row" data-filter-target="work" data-categories="ai-product brand-research">
-                <button class="work-btn" type="button" role="tab" aria-selected="false" data-lab-select="tcg">
-                  <span class="work-btn-meta">Apr to May 2026, Python OCR</span>
-                  <span class="work-title-wrap"><span class="work-btn-title">Telegram TCG Engine</span></span>
-                </button>
-              </div>
-              <div class="work-row" data-filter-target="work" data-categories="brand-research">
-                <button class="work-btn" type="button" role="tab" aria-selected="false" data-lab-select="gsf">
-                  <span class="work-btn-meta">2022, Through BUZK</span>
-                  <span class="work-title-wrap"><span class="work-btn-title">Global Startup Fest</span></span>
-                </button>
-              </div>
-            </div>
+          <div class="broadsheet-index" data-broadsheet-index>
+            <article class="broadsheet-row" data-project-row="esg">
+              <button class="broadsheet-trigger" type="button" data-open-project="esg">
+                <span class="broadsheet-title-wrap"><span class="broadsheet-title">AI Policy Workbenches</span></span>
+                <span class="broadsheet-summary">Two end-to-end internal LLM workbenches rebuilt with officers and validated across 518 automated tests</span>
+                <span class="broadsheet-meta">2026 <span class="broadsheet-arrow" aria-hidden="true">&#8599;</span></span>
+              </button>
+              <p class="sr-only">Policy Intern (AI automation focus) at Enterprise Singapore, May to Aug 2026. Prototyped early versions in GovTech OPUS, Plumber, and Microsoft Power Automate before rebuilding in TypeScript, Supabase, OCR extraction, JSON schema validation, and human-in-the-loop officer review queues.</p>
+            </article>
 
-            <div class="lab-stage" aria-live="polite">
-              <!-- Lab Pane 1: Enterprise Singapore AI Workbenches -->
-              <article class="lab-pane is-active" data-lab-pane="esg">
-                <div class="lab-pane-head">
-                  <h3 class="lab-pane-title">Enterprise Singapore AI Workbenches</h3>
-                  <span class="lab-pane-meta">Policy Intern (AI automation focus)</span>
-                </div>
+            <article class="broadsheet-row" data-project-row="mirrocart">
+              <button class="broadsheet-trigger" type="button" data-open-project="mirrocart">
+                <span class="broadsheet-title-wrap"><span class="broadsheet-title">MirroCart</span></span>
+                <span class="broadsheet-summary">Interactive shopping mirror with live standing and seated outfit switching</span>
+                <span class="broadsheet-meta">2026 <span class="broadsheet-arrow" aria-hidden="true">&#8599;</span></span>
+              </button>
+              <p class="sr-only">Self-directed interactive fashion shopping prototype at https://mirrocart.netlify.app/ built with responsive HTML, CSS, JavaScript, structured pose state, and Supabase waitlist schema.</p>
+            </article>
 
-                <div class="instrument-deck">
-                  <div class="instrument-row">
-                    <div class="segmented" role="tablist" aria-label="Step through workflow stages">
-                      <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-esg-stage="intake">Intake</button>
-                      <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-esg-stage="review">Review</button>
-                      <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-esg-stage="brief">Brief</button>
-                      <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-esg-stage="export">Export</button>
-                    </div>
-                    <button class="instrument-btn" type="button" aria-pressed="false" data-esg-approve>Approve flag</button>
-                  </div>
-                  <p class="instrument-note" style="margin-top: 0.9rem;" data-esg-status>Stage 1: Ingesting policy email thread, concept note PDF, and legacy spreadsheet</p>
-                  <div class="pipeline-checks" data-esg-rows>
-                    <div class="pipeline-check"><strong>Source text extraction</strong><span>OCR + JSON schema parsed</span></div>
-                    <div class="pipeline-check is-flagged"><strong>Co-sponsor funding field</strong><span>Missing in attachment, flagged for review</span></div>
-                    <div class="pipeline-check"><strong>Historical project link</strong><span>Matched to 2024 repository record</span></div>
-                  </div>
-                </div>
+            <article class="broadsheet-row" data-project-row="oero">
+              <button class="broadsheet-trigger" type="button" data-open-project="oero">
+                <span class="broadsheet-title-wrap"><span class="broadsheet-title">Oero</span></span>
+                <span class="broadsheet-summary">UNGPT-able Challenge Champion: gamified B2B CRM prototype with SQL and RLS</span>
+                <span class="broadsheet-meta">2025 <span class="broadsheet-arrow" aria-hidden="true">&#8599;</span></span>
+              </button>
+              <p class="sr-only">Intervarsity UNGPT-able Challenge Overall Champion, May 2025. Live prototype at https://oero.netlify.app/ built by a multidisciplinary team with Vite, React, TypeScript, Tailwind CSS, and Supabase Postgres SQL.</p>
+            </article>
 
-                <p class="lab-copy">Designed, built, and tested two internal AI-assisted workbenches end to end: one turning international policy emails, concept notes, and legacy project records into editable 15-section Word briefs, and another supporting figure verification across financial statements.</p>
-                <p class="lab-copy">After initial prototypes in GovTech OPUS, Plumber, and Microsoft Power Automate hit usability and maintainability limits, rebuilt the workflow six weeks in around TypeScript functions, Supabase storage, OCR extraction, and human-in-the-loop review gates.</p>
-                <ul class="lab-facts">
-                  <li><strong>Stack</strong><span>TypeScript, Supabase, OCR, JSON schema</span></li>
-                  <li><strong>Validation</strong><span>518 automated tests passing across 18 files</span></li>
-                </ul>
-              </article>
+            <article class="broadsheet-row" data-project-row="circles">
+              <button class="broadsheet-trigger" type="button" data-open-project="circles">
+                <span class="broadsheet-title-wrap"><span class="broadsheet-title">Circles</span></span>
+                <span class="broadsheet-summary">Time-zone overlap engine and shared check-ins for long-distance groups</span>
+                <span class="broadsheet-meta">2026 <span class="broadsheet-arrow" aria-hidden="true">&#8599;</span></span>
+              </button>
+              <p class="sr-only">AI-assisted scheduling prototype at https://yourcircles.netlify.app/ built with Next.js 15, React 19, TypeScript, Framer Motion, Supabase Realtime, 30-minute overlap matching, and ICS calendar export.</p>
+            </article>
 
-              <!-- Lab Pane 2: MirroCart -->
-              <article class="lab-pane" data-lab-pane="mirrocart">
-                <div class="lab-pane-head">
-                  <h3 class="lab-pane-title">MirroCart interactive shopping mirror</h3>
-                  <span class="lab-pane-meta">Self-directed prototype, May 2026</span>
-                </div>
+            <article class="broadsheet-row" data-project-row="tcg">
+              <button class="broadsheet-trigger" type="button" data-open-project="tcg">
+                <span class="broadsheet-title-wrap"><span class="broadsheet-title">Telegram TCG Engine</span></span>
+                <span class="broadsheet-summary">Dual-tier Python OCR workflow resolving 19,917 normalised card identities</span>
+                <span class="broadsheet-meta">2026 <span class="broadsheet-arrow" aria-hidden="true">&#8599;</span></span>
+              </button>
+              <p class="sr-only">Self-directed Python and Supabase Telegram listing and auction workflow pairing gpt-4o-mini OCR with Tesseract fallback, 172 source files into 19,917 normalised card identities, and 100 of 100 synthetic text-resolver evaluation checks.</p>
+            </article>
 
-                <div class="instrument-deck">
-                  <div class="mirror-instrument">
-                    <div class="mirror-frame">
-                      <svg viewBox="0 0 140 190" data-mirror-svg aria-label="Interactive outfit silhouette preview"></svg>
-                    </div>
-                    <div class="mirror-controls">
-                      <p class="instrument-value" data-mirror-readout>Structured blazer look, standing pose</p>
-                      <div class="segmented" role="tablist" aria-label="Switch pose">
-                        <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-mirror-pose="standing">Standing</button>
-                        <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-mirror-pose="seated">Seated</button>
-                      </div>
-                      <div class="segmented" role="tablist" aria-label="Switch garment layer">
-                        <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-mirror-layer="tailored">Blazer</button>
-                        <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-mirror-layer="trench">Trench</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="lab-copy">Designed and built an interactive fashion-shopping prototype where shoppers swap tops, shoes, accessories, and standing or seated poses on a persistent outfit model, then move cleanly across daily looks, saved fits, and an outfit cart.</p>
-                <ul class="lab-facts">
-                  <li><strong>Stack</strong><span>HTML, CSS, JavaScript, Supabase waitlist schema</span></li>
-                  <li><strong>Scope</strong><span>Responsive product simulation with reduced-motion handling</span></li>
-                </ul>
-                <a class="lab-link" href="https://mirrocart.netlify.app/" target="_blank" rel="noopener noreferrer">Open MirroCart prototype <span aria-hidden="true">&rarr;</span></a>
-              </article>
-
-              <!-- Lab Pane 3: Oero -->
-              <article class="lab-pane" data-lab-pane="oero">
-                <div class="lab-pane-head">
-                  <h3 class="lab-pane-title">Oero gamified B2B CRM</h3>
-                  <span class="lab-pane-meta">UNGPT-able Champion, May 2025</span>
-                </div>
-
-                <div class="instrument-deck">
-                  <div class="instrument-row">
-                    <div>
-                      <p class="instrument-note">Lead progression simulator</p>
-                      <p class="instrument-value instrument-accent" data-oero-xp>120 XP</p>
-                    </div>
-                    <button class="instrument-btn" type="button" data-oero-advance>Log revival reply</button>
-                  </div>
-                  <div class="xp-track"><div class="xp-fill" data-oero-fill></div></div>
-                  <div class="oero-steps">
-                    <div class="oero-step is-reached" data-oero-step="0">Dormant</div>
-                    <div class="oero-step" data-oero-step="1">Active reply</div>
-                    <div class="oero-step" data-oero-step="2">Qualified</div>
-                  </div>
-                  <p class="instrument-note" style="margin-top: 0.85rem;" data-oero-intent>Rule-based email intent: dormant inquiry, revival prompt queued</p>
-                </div>
-
-                <p class="lab-copy">Led a multidisciplinary team to overall champion at the Intervarsity UNGPT-able Challenge, turning problem framing into a working gamified lead-management SaaS prototype with XP progression, revival workflows, and rule-based email-intent analysis.</p>
-                <ul class="lab-facts">
-                  <li><strong>Stack</strong><span>Vite, React, TypeScript, Tailwind CSS, Supabase SQL</span></li>
-                  <li><strong>Attribution</strong><span>AI-assisted team build with project-based SQL and RLS</span></li>
-                </ul>
-                <a class="lab-link" href="https://oero.netlify.app/" target="_blank" rel="noopener noreferrer">Open Oero prototype <span aria-hidden="true">&rarr;</span></a>
-              </article>
-
-              <!-- Lab Pane 4: Circles -->
-              <article class="lab-pane" data-lab-pane="circles">
-                <div class="lab-pane-head">
-                  <h3 class="lab-pane-title">Circles time-zone coordination app</h3>
-                  <span class="lab-pane-meta">AI-assisted build, Jan 2026</span>
-                </div>
-
-                <div class="instrument-deck">
-                  <div class="circles-instrument">
-                    <div class="orbit-wrap">
-                      <svg class="orbit-svg" viewBox="0 0 152 152" aria-label="24-hour time-zone overlap ring">
-                        <circle cx="76" cy="76" r="60" fill="none" stroke="rgba(243,243,241,0.14)" stroke-width="10"/>
-                        <circle cx="76" cy="76" r="60" fill="none" stroke="var(--tone)" stroke-width="10"
-                          stroke-linecap="round" transform="rotate(-90 76 76)"
-                          stroke-dasharray="144 377" stroke-dashoffset="-72" data-orbit-overlap/>
-                        <text x="76" y="74" text-anchor="middle" fill="#f3f3f1" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">24h ring</text>
-                        <text x="76" y="92" text-anchor="middle" fill="#a9a9a4" font-family="DM Sans, sans-serif" font-size="14">30m slots</text>
-                      </svg>
-                    </div>
-                    <div class="mirror-controls">
-                      <p class="instrument-value" data-orbit-summary>Singapore (UTC+8) + Ankara (UTC+3)</p>
-                      <p class="instrument-note" data-orbit-detail>9.5h shared awake window outside quiet hours (13:00 to 22:30 SGT)</p>
-                      <div class="segmented" role="tablist" aria-label="Choose partner time zone">
-                        <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-circles-city="ankara">Ankara</button>
-                        <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-circles-city="london">London</button>
-                        <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-circles-city="sf">SF</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="lab-copy">Designed and iterated a Next.js and Supabase Realtime application helping long-distance partners and small friend groups find 30-minute availability overlaps around quiet hours, vote on catch-up times, run guided check-ins, and export calendar invites.</p>
-                <ul class="lab-facts">
-                  <li><strong>Stack</strong><span>Next.js 15, React 19, TypeScript, Framer Motion</span></li>
-                  <li><strong>Backend</strong><span>Supabase Auth, Postgres, Realtime, ICS export</span></li>
-                </ul>
-                <a class="lab-link" href="https://yourcircles.netlify.app/" target="_blank" rel="noopener noreferrer">Open Circles prototype <span aria-hidden="true">&rarr;</span></a>
-              </article>
-
-              <!-- Lab Pane 5: Telegram TCG Engine -->
-              <article class="lab-pane" data-lab-pane="tcg">
-                <div class="lab-pane-head">
-                  <h3 class="lab-pane-title">Telegram trading-card OCR engine</h3>
-                  <span class="lab-pane-meta">Python workflow, Apr to May 2026</span>
-                </div>
-
-                <div class="instrument-deck">
-                  <div class="segmented" role="tablist" aria-label="Inspect resolver test cases">
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-tcg-case="clean">Clean scan</button>
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-tcg-case="noisy">Noisy fallback</button>
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-tcg-case="eval">Eval suite</button>
-                  </div>
-                  <div class="tcg-readout">
-                    <div class="tcg-line"><strong>Input</strong><span data-tcg-raw>SV04-182/182 SAR</span></div>
-                    <div class="tcg-line"><strong>Pipeline</strong><span data-tcg-route>gpt-4o-mini structured OCR (primary)</span></div>
-                    <div class="tcg-line"><strong>Outcome</strong><span class="instrument-accent" data-tcg-match>Exact identity linked across 19,917 normalised records</span></div>
-                  </div>
-                </div>
-
-                <p class="lab-copy">Built an AI-assisted Python and Supabase workflow automating Telegram trading-card listings and auctions, pairing gpt-4o-mini OCR with a Tesseract fallback, atomic database operations, and catalogue-grounded matching across 19,917 normalised card identities from 172 source files.</p>
-                <ul class="lab-facts">
-                  <li><strong>Catalogue</strong><span>20,202 staging rows into 19,917 distinct identities</span></li>
-                  <li><strong>Evaluation</strong><span>100/100 synthetic exact-identifier text cases</span></li>
-                </ul>
-                <a class="lab-link" href="https://github.com/chiaseeeeeds" target="_blank" rel="noopener noreferrer">View GitHub profile <span aria-hidden="true">&rarr;</span></a>
-              </article>
-
-              <!-- Lab Pane 6: Global Startup Fest 2022 -->
-              <article class="lab-pane" data-lab-pane="gsf">
-                <div class="lab-pane-head">
-                  <h3 class="lab-pane-title">Global Startup Fest 2022</h3>
-                  <span class="lab-pane-meta">Through BUZK, 2022</span>
-                </div>
-
-                <div class="instrument-deck">
-                  <div class="gsf-scrubber-frame">
-                    <img src="files/assets/gsf/logo.png" data-asset-base="files/assets/gsf/" data-logo-image
-                      alt="Global Startup Fest 2022 approved event logo">
-                  </div>
-                  <div class="segmented" role="tablist" aria-label="Scrub six logo iterations">
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-logo-step="1">1</button>
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-logo-step="2">2</button>
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-logo-step="3">3</button>
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-logo-step="4">4</button>
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-logo-step="5">5</button>
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-logo-step="final">Final</button>
-                  </div>
-                  <p class="instrument-note" style="margin-top: 0.75rem;" data-logo-copy>Selected after six iterations by Ngee Ann Polytechnic and SWITCH Singapore for recurring annual use.</p>
-                </div>
-
-                <p class="lab-copy">Awarded through BUZK as main design agency for Ngee Ann Polytechnic and SWITCH Singapore. Team deliverables spanned the annual event logo, a digital poster, eight email newsletters, and fourteen Instagram assets. Also co-designed ATO Partners' brand guidelines and social-content system.</p>
-                <a class="lab-link" href="projects/projects.html">Open full campaign archive <span aria-hidden="true">&rarr;</span></a>
-              </article>
-            </div>
+            <article class="broadsheet-row" data-project-row="gsf">
+              <button class="broadsheet-trigger" type="button" data-open-project="gsf">
+                <span class="broadsheet-title-wrap"><span class="broadsheet-title">Global Startup Fest</span></span>
+                <span class="broadsheet-summary">Annual event mark, eight EDMs, and social campaign delivered through BUZK</span>
+                <span class="broadsheet-meta">2022 <span class="broadsheet-arrow" aria-hidden="true">&#8599;</span></span>
+              </button>
+              <p class="sr-only">Delivered through BUZK for Ngee Ann Polytechnic and SWITCH Singapore, plus collaborative brand identity guidelines and social content systems co-designed for ATO Partners.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sheet-dark" id="experience" aria-labelledby="experience-heading">
+    <!-- Compressed Architectural Colophon (Experience + Education, Research & Honours in One Spread) -->
+    <section class="sheet-dark" id="background" aria-labelledby="colophon-heading">
       <div class="container section-block">
-        <div class="section-head">
+        <div class="colophon-lead">
+          <h2 class="section-title" id="colophon-heading">Experience, education, and research</h2>
+          <p class="colophon-thesis" data-colophon-thesis>Started in advertising and visual craft, moved into public policy and entrepreneurship at NTU, and kept turning ambiguous, document-heavy workflows into tested prototypes.</p>
+        </div>
+
+        <div class="colophon-grid" id="experience">
           <div>
-            <h2 class="section-title" id="experience-heading">Experience</h2>
-            <p class="section-sub">Three internships at Enterprise Singapore alongside co-founding a design agency, national service media leadership, and ground-up marketing roles.</p>
-          </div>
-          <div class="segmented" role="tablist" aria-label="Filter experience by track">
-            <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-filter-group="experience" data-filter-value="all">All roles</button>
-            <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-filter-group="experience" data-filter-value="policy">Policy</button>
-            <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-filter-group="experience" data-filter-value="ventures">Ventures</button>
-            <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-filter-group="experience" data-filter-value="media">Media and retail</button>
-          </div>
-        </div>
-
-        <div class="career-arc" aria-label="Interactive career timeline 2018 to 2026">
-          <div class="arc-years">
-            <span>2018</span>
-            <span>2020</span>
-            <span>2022</span>
-            <span>2024</span>
-            <span>2026</span>
-          </div>
-          <div class="arc-tracks">
-            <div class="arc-track is-active" data-arc-track="policy">
-              <button class="arc-track-btn" type="button">Policy and markets</button>
-              <div class="arc-rail">
-                <span class="arc-span" style="left: 36%; width: 5%;"></span>
-                <span class="arc-span" style="left: 82%; width: 5%;"></span>
-                <span class="arc-span" style="left: 94%; width: 6%;"></span>
-              </div>
-            </div>
-            <div class="arc-track is-active" data-arc-track="ventures">
-              <button class="arc-track-btn" type="button">Product and ventures</button>
-              <div class="arc-rail">
-                <span class="arc-span" style="left: 28%; width: 35%;"></span>
-                <span class="arc-span" style="left: 66%; width: 12%;"></span>
-                <span class="arc-span" style="left: 84%; width: 16%;"></span>
-              </div>
-            </div>
-            <div class="arc-track is-active" data-arc-track="media">
-              <button class="arc-track-btn" type="button">Media and retail</button>
-              <div class="arc-rail">
-                <span class="arc-span" style="left: 0%; width: 34%;"></span>
-                <span class="arc-span" style="left: 40%; width: 35%;"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="ledger">
-          <article class="ledger-row" data-filter-target="experience" data-categories="policy ventures">
-            <div>
-              <p class="ledger-period">May to Aug 2026</p>
-              <p class="ledger-org">Enterprise Singapore</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Policy Intern (AI automation focus)</h3>
-              <p class="ledger-desc">Owned end-to-end prototyping, requirements translation, user acceptance testing, and defect triage for two internal AI-assisted workbenches spanning international policy briefing workflows and financial-statement verification. Modernised a legacy project database with controlled audit states and supported regional MSME standards-adoption survey design alongside EY and the Enterprise Singapore project team.</p>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-filter-target="experience" data-categories="policy">
-            <div>
-              <p class="ledger-period">May to Aug 2025</p>
-              <p class="ledger-org">Enterprise Singapore</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Global Markets Intern, Southeast Asia</h3>
-              <p class="ledger-desc">Researched Philippines carbon-credit regulations, private-port infrastructure, and offshore-wind requirements, synthesising fragmented policy and market evidence into internal briefs, a consumer-sector overview, and a curated database of over 20 service providers.</p>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-filter-target="experience" data-categories="ventures">
-            <div>
-              <p class="ledger-period">Dec 2023 to Nov 2024</p>
-              <p class="ledger-org">Worldcoin</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Consultant and Community Specialist</h3>
-              <p class="ledger-desc">Planned campus market-entry initiatives and built student outreach and local partnership proposals focused on Nanyang Technological University.</p>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-filter-target="experience" data-categories="media">
-            <div>
-              <p class="ledger-period">Nov 2021 to Aug 2024</p>
-              <p class="ledger-org">Singapore Armed Forces</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Media Staff and Trainer, SAF Ammunition Command</h3>
-              <p class="ledger-desc">Served on the National Day Parade fireworks committee media team for NDP 2022 and 2023, stepped up as media team in-charge for NDP 2024, and edited command workplan rally and recruitment films.</p>
-              <p class="ledger-note">Active full-time service Nov 2021 to Aug 2023; completion of outstanding service obligations through Aug 2024.</p>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-filter-target="experience" data-categories="ventures media">
-            <div>
-              <p class="ledger-period">Dec 2020 to Sep 2023</p>
-              <p class="ledger-org">BUZK</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Co-founder</h3>
-              <p class="ledger-desc">Co-founded a subscription-based design agency managing client discovery, brand identity, social campaigns, and delivery for Ngee Ann Polytechnic, Sanctband Singapore, Antz Latex, Junior Adventures, and Aspiring Property Investors.</p>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-filter-target="experience" data-categories="policy">
-            <div>
-              <p class="ledger-period">Jun to Aug 2021</p>
-              <p class="ledger-org">Enterprise Singapore</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Logistics Intern</h3>
-              <p class="ledger-desc">Supported development of a new logistics vertical and engaged industry stakeholders during early market discovery.</p>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-filter-target="experience" data-categories="ventures media">
-            <div>
-              <p class="ledger-period">Sep 2020 to May 2021</p>
-              <p class="ledger-org">Icebar</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Founding Marketer / Marketing Head</h3>
-              <p class="ledger-desc">Built brand marketing from the ground up, launching an SEO-ready website, 30 marketing collaterals, influencer collaborations, and local media coverage.</p>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-filter-target="experience" data-categories="media">
-            <div>
-              <p class="ledger-period">Sep 2020 to Feb 2021</p>
-              <p class="ledger-org">Sohoapp</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Marketing Intern</h3>
-              <p class="ledger-desc">Built and led content and SEO operations from the ground up, writing over 15 articles, managing an 88-article portfolio and 25 content partners, and growing article-site traffic from 3.7K to 11.6K.</p>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-filter-target="experience" data-categories="media">
-            <div>
-              <p class="ledger-period">Nov 2018 to Sep 2020</p>
-              <p class="ledger-org">Huawei and Google retail assignments</p>
-            </div>
-            <div>
-              <h3 class="ledger-role">Retail Sales Consultant</h3>
-              <p class="ledger-desc">Joined the pioneer promoter group shaping in-store Google Experience demonstrations, followed by consultative consumer-technology sales and troubleshooting on Huawei retail assignments.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sheet-deep" id="background" aria-labelledby="background-heading">
-      <div class="container section-block">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" id="background-heading">Education, research, and honours</h2>
-            <p class="section-sub">Started in advertising and visual craft, moved into public policy and entrepreneurship, and kept building tools and stress-testing ideas along the way.</p>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <div>
-            <h3 class="col-label">Education</h3>
-            <ul class="stack-list">
-              <li>
-                <p class="stack-meta">Aug 2023 to present</p>
-                <p class="stack-title">Nanyang Technological University, Singapore</p>
-                <p class="stack-body">Bachelor of Social Sciences (Honours) in Public Policy and Global Affairs, Minor in Entrepreneurship. Recipient of the Enterprise Singapore Global Executive Scholarship.</p>
+            <h3 class="col-label">Experience</h3>
+            <ul class="role-ledger">
+              <li class="role-item" data-role-tags="ai policy">
+                <div class="role-top">
+                  <p class="role-title">Policy Intern (AI automation focus) <span class="role-org">&middot; Enterprise Singapore</span></p>
+                  <span class="role-dates">May to Aug 2026</span>
+                </div>
+                <p class="role-body">Owned end-to-end prototyping, requirements translation, UAT, and defect triage for two internal AI workbenches covering international policy briefings and financial-statement verification. Modernised a legacy project database with controlled audit states and supported regional MSME standards-adoption survey design alongside EY and the Enterprise Singapore project team.</p>
               </li>
-              <li>
-                <p class="stack-meta">Jan to May 2026</p>
-                <p class="stack-title">Bilkent University, Ankara</p>
-                <p class="stack-body">Exchange semester in Political Science and Government.</p>
+
+              <li class="role-item" data-role-tags="policy">
+                <div class="role-top">
+                  <p class="role-title">Global Markets Intern, Southeast Asia <span class="role-org">&middot; Enterprise Singapore</span></p>
+                  <span class="role-dates">May to Aug 2025</span>
+                </div>
+                <p class="role-body">Researched Philippines carbon-credit regulations, private-port infrastructure, and offshore-wind requirements, producing decision briefs, a consumer-sector sheet, and a directory of over 20 service providers.</p>
               </li>
-              <li>
-                <p class="stack-meta">Apr 2018 to Apr 2021</p>
-                <p class="stack-title">Ngee Ann Polytechnic</p>
-                <p class="stack-body">Diploma in Advertising and Public Relations. China Readiness Programme Scholarship and Global Entrepreneurship Innovation Programme Award; EXCO for Bboys Club and Agents.</p>
+
+              <li class="role-item" data-role-tags="ai brand">
+                <div class="role-top">
+                  <p class="role-title">Consultant and Community Specialist <span class="role-org">&middot; Worldcoin</span></p>
+                  <span class="role-dates">Dec 2023 to Nov 2024</span>
+                </div>
+                <p class="role-body">Planned campus market-entry initiatives and built student outreach and local partnership proposals focused on NTU.</p>
               </li>
-              <li>
-                <p class="stack-meta">2013 to 2017</p>
-                <p class="stack-title">School of Science and Technology, Singapore</p>
-                <p class="stack-body">O-Levels with Fundamentals of Electronics; Athletics Club EXCO and 10th-anniversary photography and design collaborator.</p>
+
+              <li class="role-item" data-role-tags="brand">
+                <div class="role-top">
+                  <p class="role-title">Media Staff and Trainer <span class="role-org">&middot; Singapore Armed Forces</span></p>
+                  <span class="role-dates">Nov 2021 to Aug 2024</span>
+                </div>
+                <p class="role-body">Served on the NDP 2022 and 2023 fireworks committee media teams, stepped up as media team in-charge for NDP 2024, and edited command workplan rally and recruitment films.</p>
+                <p class="role-note">Active full-time service through Aug 2023; completion of outstanding service obligations through Aug 2024.</p>
+              </li>
+
+              <li class="role-item" data-role-tags="brand ai">
+                <div class="role-top">
+                  <p class="role-title">Co-founder <span class="role-org">&middot; BUZK</span></p>
+                  <span class="role-dates">Dec 2020 to Sep 2023</span>
+                </div>
+                <p class="role-body">Co-founded a subscription-based design agency handling client discovery, brand identity, social campaigns, and delivery for Ngee Ann Polytechnic, Sanctband Singapore, Antz Latex, Junior Adventures, and Aspiring Property Investors.</p>
+              </li>
+
+              <li class="role-item" data-role-tags="policy">
+                <div class="role-top">
+                  <p class="role-title">Logistics Intern <span class="role-org">&middot; Enterprise Singapore</span></p>
+                  <span class="role-dates">Jun to Aug 2021</span>
+                </div>
+                <p class="role-body">Supported development of a new logistics vertical and engaged industry stakeholders during early market discovery.</p>
+              </li>
+
+              <li class="role-item" data-role-tags="brand">
+                <div class="role-top">
+                  <p class="role-title">Founding Marketer / Marketing Head <span class="role-org">&middot; Icebar</span></p>
+                  <span class="role-dates">Sep 2020 to May 2021</span>
+                </div>
+                <p class="role-body">Built brand marketing from the ground up, launching an SEO-ready website, 30 marketing collaterals, influencer collaborations, and local media coverage.</p>
+              </li>
+
+              <li class="role-item" data-role-tags="brand">
+                <div class="role-top">
+                  <p class="role-title">Marketing Intern <span class="role-org">&middot; Sohoapp</span></p>
+                  <span class="role-dates">Sep 2020 to Feb 2021</span>
+                </div>
+                <p class="role-body">Built and led content and SEO operations from the ground up, writing over 15 articles, managing an 88-article portfolio and 25 partners, and growing article-site traffic from 3.7K to 11.6K.</p>
+              </li>
+
+              <li class="role-item" data-role-tags="brand">
+                <div class="role-top">
+                  <p class="role-title">Retail Sales Consultant <span class="role-org">&middot; Huawei and Google retail assignments</span></p>
+                  <span class="role-dates">Nov 2018 to Sep 2020</span>
+                </div>
+                <p class="role-body">Joined the pioneer promoter group shaping in-store Google Experience demonstrations, followed by consultative consumer-technology sales and troubleshooting on Huawei retail assignments.</p>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 class="col-label">Independent research and distinctions</h3>
-            <ul class="stack-list">
-              <li>
-                <p class="stack-meta">Aug 2026, Independent quantitative study</p>
-                <p class="stack-title">Systematic gold market (XAUUSD) backtesting study</p>
-                <p class="stack-body">Alongside over seven years of personal market trading, directed an AI-assisted Python, DuckDB, PyArrow, and MetaTrader 5 historical testing workflow across 18.6 million recorded bid/ask ticks to separate real edge from statistical noise.</p>
-                <div class="gate-card is-strict" data-gate-card>
-                  <div class="segmented" role="tablist" aria-label="Compare validation rigor">
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="true" data-gate-mode="strict">Strict validation</button>
-                    <button class="segmented-tab" type="button" role="tab" aria-selected="false" data-gate-mode="naive">Unfiltered backtest</button>
-                  </div>
-                  <div class="gate-bar" aria-hidden="true">
-                    <span class="gate-seg gate-seg--discovery"></span>
-                    <span class="gate-seg gate-seg--purge"></span>
-                    <span class="gate-seg gate-seg--embargo"></span>
-                    <span class="gate-seg gate-seg--holdout"></span>
-                  </div>
-                  <div class="gate-legend">
-                    <span>Discovery</span>
-                    <span>Purge</span>
-                    <span>Embargo</span>
-                    <span>Locked holdout</span>
-                  </div>
-                  <p class="gate-verdict" data-gate-verdict>Strict validation: 104 preregistered strategy variants screened across 416 windows and 10,000 block-bootstrap runs. Zero cleared eligibility; two apparent PF > 3 setups were rejected because each rested on only 5 trades and 1 loss.</p>
-                </div>
-              </li>
-              <li>
-                <p class="stack-meta">May 2025</p>
-                <p class="stack-title">Intervarsity UNGPT-able Challenge Champion</p>
-                <p class="stack-body">Overall champion leading a multidisciplinary team from problem framing to a working CRM prototype and final pitch.</p>
-              </li>
-              <li>
-                <p class="stack-meta">Aug 2026</p>
-                <p class="stack-title">Competitive Teamfight Tactics</p>
-                <p class="stack-body">Ranked around #300 in Southeast Asia in competitive strategy play.</p>
-              </li>
-              <li>
-                <p class="stack-meta">2018 to 2021</p>
-                <p class="stack-title">Creative and academic honours</p>
-                <p class="stack-body">Crowbar Challenge Second Runner-Up (2019), JENESYS Japan Short Film Competition ASEAN Representative (2018), Edusave Merit Bursary and Skills Award (2021), plus earlier Spark AR filters, product photography, and event film work.</p>
-              </li>
-            </ul>
-          </div>
-        </div>
+            <div class="stack-group">
+              <h3 class="col-label">Education</h3>
+              <ul class="stack-list">
+                <li>
+                  <p class="stack-meta">Aug 2023 to present</p>
+                  <p class="stack-title">Nanyang Technological University, Singapore</p>
+                  <p class="stack-body">Bachelor of Social Sciences (Honours) in Public Policy and Global Affairs, Minor in Entrepreneurship. Recipient of the Enterprise Singapore Global Executive Scholarship.</p>
+                </li>
+                <li>
+                  <p class="stack-meta">Jan to May 2026</p>
+                  <p class="stack-title">Bilkent University, Ankara</p>
+                  <p class="stack-body">Exchange semester in Political Science and Government.</p>
+                </li>
+                <li>
+                  <p class="stack-meta">Apr 2018 to Apr 2021</p>
+                  <p class="stack-title">Ngee Ann Polytechnic</p>
+                  <p class="stack-body">Diploma in Advertising and Public Relations. China Readiness Programme Scholarship and Global Entrepreneurship Innovation Programme Award; EXCO for Bboys Club and Agents.</p>
+                </li>
+                <li>
+                  <p class="stack-meta">2013 to 2017</p>
+                  <p class="stack-title">School of Science and Technology, Singapore</p>
+                  <p class="stack-body">O-Levels with Fundamentals of Electronics; Athletics Club EXCO and 10th-anniversary photography and design collaborator.</p>
+                </li>
+              </ul>
+            </div>
 
-        <div class="capabilities-strip">
-          <div>
-            <h3 class="stack-title">Workflow design and UAT</h3>
-            <p class="stack-body">Turning unwritten operator habits into clear requirements, acceptance checks, regression triage, and plain-language alignment in English and Mandarin.</p>
-          </div>
-          <div>
-            <h3 class="stack-title">AI-assisted prototyping</h3>
-            <p class="stack-body">Hands-on builds with TypeScript, JavaScript, Next.js, React, Python, project-based SQL, Supabase, OCR extraction, JSON schema validation, GovTech OPUS, Plumber, Power Automate, and Git.</p>
-          </div>
-          <div>
-            <h3 class="stack-title">Policy, brand, and media</h3>
-            <p class="stack-body">Southeast Asia regulatory and market research, brand identity systems, SEO and content operations, video editing, and product or event photography.</p>
+            <div class="stack-group">
+              <h3 class="col-label">Independent research and honours</h3>
+              <ul class="stack-list">
+                <li>
+                  <p class="stack-meta">Aug 2026, Quantitative study</p>
+                  <p class="stack-title">Systematic gold market (XAUUSD) backtesting study</p>
+                  <p class="stack-body">Alongside over seven years of personal market trading, directed an AI-assisted Python, DuckDB, PyArrow, and MetaTrader 5 replay pipeline across 18.6 million recorded bid/ask ticks. Screened 104 preregistered variants over 416 windows and 10,000 block-bootstrap runs with purge and embargo gates; zero cleared eligibility, rejecting overfitted setups cleanly.</p>
+                </li>
+                <li>
+                  <p class="stack-meta">May 2025</p>
+                  <p class="stack-title">Intervarsity UNGPT-able Challenge Champion</p>
+                  <p class="stack-body">Overall champion leading a multidisciplinary team from problem framing to a working CRM prototype and final pitch.</p>
+                </li>
+                <li>
+                  <p class="stack-meta">Aug 2026</p>
+                  <p class="stack-title">Competitive Teamfight Tactics</p>
+                  <p class="stack-body">Ranked around #300 in Southeast Asia in competitive strategy play.</p>
+                </li>
+                <li>
+                  <p class="stack-meta">2018 to 2021</p>
+                  <p class="stack-title">Selected creative and academic honours</p>
+                  <p class="stack-body">Crowbar Challenge Second Runner-Up (2019), JENESYS Japan Short Film Competition ASEAN Representative (2018), Edusave Merit Bursary and Skills Award (2021), plus earlier Spark AR filters, product photography, and event film work.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="stack-group">
+              <h3 class="col-label">Capabilities</h3>
+              <div class="capabilities-list">
+                <div>
+                  <p class="stack-title">Workflow design and UAT</p>
+                  <p class="stack-body">Requirements discovery, human-in-the-loop review gates, regression triage, and plain-language alignment in English and Mandarin.</p>
+                </div>
+                <div>
+                  <p class="stack-title">AI-assisted prototyping</p>
+                  <p class="stack-body">TypeScript, JavaScript, Next.js, React, Python, project-based SQL, Supabase, OCR extraction, JSON schema validation, GovTech OPUS, Plumber, Power Automate, and Git.</p>
+                </div>
+                <div>
+                  <p class="stack-title">Policy, brand, and media</p>
+                  <p class="stack-body">Southeast Asia regulatory and market research, brand identity systems, SEO and content operations, video editing, and product or event photography.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Closing Chromatic Broadsheet Sign-Off -->
     <footer class="sheet-tone" id="contact" aria-labelledby="contact-heading">
       <div class="container section-block">
         <div class="worked-with-block">
@@ -707,6 +433,58 @@
       </div>
     </footer>
   </main>
+
+  <!-- Cursor-Floating Real Artifact Preview Plate (Desktop) -->
+  <div class="hover-plate" data-hover-plate aria-hidden="true">
+    <img src="files/previews/mirrocart.jpg" alt="" data-hover-plate-img>
+  </div>
+
+  <!-- Slide-Over Monograph Reader Drawer -->
+  <div class="drawer-backdrop" data-drawer-backdrop></div>
+  <aside class="reader-drawer" data-reader-drawer role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div class="drawer-nav">
+        <button class="drawer-btn" type="button" data-drawer-prev aria-label="Previous project">&larr; Prev</button>
+        <button class="drawer-btn" type="button" data-drawer-next aria-label="Next project">Next &rarr;</button>
+      </div>
+      <button class="drawer-btn" type="button" data-drawer-close aria-label="Close project reader">Close &middot; Esc</button>
+    </div>
+    <div class="drawer-scroll">
+      <div class="drawer-media" data-drawer-media>
+        <img src="files/previews/esg-blueprint.svg" alt="" data-drawer-img>
+      </div>
+      <p class="drawer-meta" data-drawer-meta></p>
+      <h2 class="drawer-title" id="drawer-title" data-drawer-title></h2>
+      <div data-drawer-body></div>
+      <ul class="drawer-facts" data-drawer-facts></ul>
+      <a class="drawer-cta" href="#" data-drawer-cta hidden></a>
+    </div>
+  </aside>
+
+  <!-- Quiet ⌘K Command Palette -->
+  <div class="cmd-overlay" data-cmd-overlay role="dialog" aria-modal="true" aria-hidden="true" aria-label="Quick index and lens switcher">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <input class="cmd-input" type="text" placeholder="Switch lens, open a project, or jump..." data-cmd-input aria-label="Filter commands">
+        <span class="cmd-esc">Esc</span>
+      </div>
+      <div class="cmd-list" role="listbox">
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="lens" data-cmd-value="general" data-cmd-keywords="lens overview all"><span>Lens: General</span><span class="cmd-item-meta">Default view</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="lens" data-cmd-value="ai" data-cmd-keywords="lens llm prototyping product tech"><span>Lens: Applied AI</span><span class="cmd-item-meta">?lens=ai</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="lens" data-cmd-value="policy" data-cmd-keywords="lens government ntu enterprise singapore"><span>Lens: Policy</span><span class="cmd-item-meta">?lens=policy</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="lens" data-cmd-value="brand" data-cmd-keywords="lens design buzk marketing media"><span>Lens: Brand</span><span class="cmd-item-meta">?lens=brand</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="esg" data-cmd-keywords="enterprise singapore policy opus"><span>Open: AI Policy Workbenches</span><span class="cmd-item-meta">2026</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="mirrocart" data-cmd-keywords="fashion mirror prototype"><span>Open: MirroCart</span><span class="cmd-item-meta">2026</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="oero" data-cmd-keywords="crm hackathon champion sql"><span>Open: Oero</span><span class="cmd-item-meta">2025</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="circles" data-cmd-keywords="timezone scheduling nextjs"><span>Open: Circles</span><span class="cmd-item-meta">2026</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="tcg" data-cmd-keywords="telegram python ocr cards"><span>Open: Telegram TCG Engine</span><span class="cmd-item-meta">2026</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="gsf" data-cmd-keywords="global startup fest buzk logo"><span>Open: Global Startup Fest</span><span class="cmd-item-meta">2022</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="jump" data-cmd-value="#experience" data-cmd-keywords="roles career cv"><span>Jump to Experience and Education</span><span class="cmd-item-meta">Section</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="copy-email" data-cmd-value="" data-cmd-keywords="contact mail"><span>Copy email address</span><span class="cmd-item-meta">chiaseeeeeds@gmail.com</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="url" data-cmd-value="llms.txt" data-cmd-keywords="ai search agent profile markdown"><span>Read structured AI profile (llms.txt)</span><span class="cmd-item-meta">AEO</span></button>
+      </div>
+    </div>
+  </div>
 
   <script src="scripts/main.js" defer></script>
 </body>

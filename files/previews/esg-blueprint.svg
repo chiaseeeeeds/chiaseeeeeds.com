@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" fill="none">
+  <rect width="1120" height="700" fill="#181818"/>
+  <g stroke="rgba(243,243,241,0.08)" stroke-width="1">
+    <line x1="72" y1="120" x2="1048" y2="120"/>
+    <line x1="72" y1="580" x2="1048" y2="580"/>
+    <line x1="316" y1="120" x2="316" y2="580"/>
+    <line x1="560" y1="120" x2="560" y2="580"/>
+    <line x1="804" y1="120" x2="804" y2="580"/>
+  </g>
+  <text x="72" y="88" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="18" font-weight="500">ENTERPRISE SINGAPORE  ·  INTERNAL WORKBENCH ARCHITECTURE (2026)</text>
+  <text x="1048" y="88" text-anchor="end" fill="#9ce6b6" font-family="DM Sans, -apple-system, sans-serif" font-size="18" font-weight="600">518 VALIDATED CHECKS</text>
+
+  <!-- Stage 1 -->
+  <rect x="96" y="210" width="196" height="250" rx="6" fill="#202020" stroke="rgba(243,243,241,0.18)"/>
+  <text x="120" y="256" fill="#9ce6b6" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="700">Intake</text>
+  <text x="120" y="294" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Policy emails</text>
+  <text x="120" y="322" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Concept notes</text>
+  <text x="120" y="350" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Financial PDFs</text>
+  <line x1="120" y1="392" x2="268" y2="392" stroke="rgba(243,243,241,0.14)"/>
+  <text x="120" y="426" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="15">OCR + JSON schema</text>
+
+  <!-- Stage 2 -->
+  <rect x="340" y="210" width="196" height="250" rx="6" fill="#202020" stroke="#9ce6b6" stroke-width="1.5"/>
+  <text x="364" y="256" fill="#9ce6b6" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="700">Officer Gate</text>
+  <text x="364" y="294" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Evidence pinned</text>
+  <text x="364" y="322" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Missing fields</text>
+  <text x="364" y="350" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Exception queue</text>
+  <line x1="364" y1="392" x2="512" y2="392" stroke="rgba(156,230,182,0.28)"/>
+  <text x="364" y="426" fill="#9ce6b6" font-family="DM Sans, -apple-system, sans-serif" font-size="15" font-weight="600">Human verification</text>
+
+  <!-- Stage 3 -->
+  <rect x="584" y="210" width="196" height="250" rx="6" fill="#202020" stroke="rgba(243,243,241,0.18)"/>
+  <text x="608" y="256" fill="#9ce6b6" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="700">Synthesis</text>
+  <text x="608" y="294" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">15-section brief</text>
+  <text x="608" y="322" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Risk flags</text>
+  <text x="608" y="350" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Draft questions</text>
+  <line x1="608" y1="392" x2="756" y2="392" stroke="rgba(243,243,241,0.14)"/>
+  <text x="608" y="426" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="15">Editable output</text>
+
+  <!-- Stage 4 -->
+  <rect x="828" y="210" width="196" height="250" rx="6" fill="#202020" stroke="rgba(243,243,241,0.18)"/>
+  <text x="852" y="256" fill="#9ce6b6" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="700">Audit Export</text>
+  <text x="852" y="294" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Validate &amp; preview</text>
+  <text x="852" y="322" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Commit &amp; verify</text>
+  <text x="852" y="350" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Word document</text>
+  <line x1="852" y1="392" x2="1000" y2="392" stroke="rgba(243,243,241,0.14)"/>
+  <text x="852" y="426" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="15">Zero dropped rows</text>
+
+  <!-- Connectors -->
+  <g stroke="#9ce6b6" stroke-width="2" stroke-linecap="round">
+    <line x1="292" y1="335" x2="338" y2="335"/>
+    <line x1="536" y1="335" x2="582" y2="335"/>
+    <line x1="780" y1="335" x2="826" y2="335"/>
+  </g>
+  <g fill="#9ce6b6">
+    <circle cx="338" cy="335" r="4"/>
+    <circle cx="582" cy="335" r="4"/>
+    <circle cx="826" cy="335" r="4"/>
+  </g>
+
+  <text x="72" y="624" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="17">TypeScript workflow functions  ·  Supabase storage  ·  Rebuilt from GovTech OPUS, Plumber &amp; Power Automate prototypes</text>
+</svg>

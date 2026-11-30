@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" fill="none">
+  <rect width="1120" height="700" fill="#181818"/>
+  <g stroke="rgba(243,243,241,0.08)" stroke-width="1">
+    <line x1="72" y1="120" x2="1048" y2="120"/>
+    <line x1="72" y1="580" x2="1048" y2="580"/>
+  </g>
+  <text x="72" y="88" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="18" font-weight="500">TELEGRAM TRADING-CARD CATALOGUE ENGINE  ·  PYTHON &amp; SUPABASE</text>
+  <text x="1048" y="88" text-anchor="end" fill="#98e4de" font-family="DM Sans, -apple-system, sans-serif" font-size="18" font-weight="600">19,917 NORMALISED IDENTITIES</text>
+
+  <!-- Large typographic data funnel -->
+  <rect x="72" y="180" width="290" height="310" rx="6" fill="#202020" stroke="rgba(243,243,241,0.16)"/>
+  <text x="100" y="232" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="17">Dual-tier OCR intake</text>
+  <text x="100" y="294" fill="#f3f3f1" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="40" font-weight="800">gpt-4o-mini</text>
+  <text x="100" y="336" fill="#98e4de" font-family="DM Sans, -apple-system, sans-serif" font-size="20" font-weight="600">+ Tesseract fallback</text>
+  <line x1="100" y1="376" x2="334" y2="376" stroke="rgba(243,243,241,0.14)"/>
+  <text x="100" y="416" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Structured OCR signals</text>
+  <text x="100" y="446" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Token normalisation</text>
+
+  <rect x="415" y="180" width="290" height="310" rx="6" fill="#202020" stroke="#98e4de" stroke-width="1.5"/>
+  <text x="443" y="232" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="17">Normalised catalogue</text>
+  <text x="443" y="294" fill="#98e4de" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="44" font-weight="800">19,917</text>
+  <text x="443" y="336" fill="#f3f3f1" font-family="DM Sans, -apple-system, sans-serif" font-size="19" font-weight="500">distinct card identities</text>
+  <line x1="443" y1="376" x2="677" y2="376" stroke="rgba(152,228,222,0.28)"/>
+  <text x="443" y="416" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="16">172 / 172 source files</text>
+  <text x="443" y="446" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="16">20,202 staging rows</text>
+
+  <rect x="758" y="180" width="290" height="310" rx="6" fill="#202020" stroke="rgba(243,243,241,0.16)"/>
+  <text x="786" y="232" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="17">Resolver evaluation</text>
+  <text x="786" y="294" fill="#f3f3f1" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="44" font-weight="800">100 / 100</text>
+  <text x="786" y="336" fill="#98e4de" font-family="DM Sans, -apple-system, sans-serif" font-size="19" font-weight="600">synthetic text cases</text>
+  <line x1="786" y1="376" x2="1020" y2="376" stroke="rgba(243,243,241,0.14)"/>
+  <text x="786" y="416" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="16">5 / 5 manifest checks</text>
+  <text x="786" y="446" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="16">Atomic Supabase writes</text>
+
+  <g stroke="#98e4de" stroke-width="2">
+    <line x1="362" y1="335" x2="413" y2="335"/>
+    <line x1="705" y1="335" x2="756" y2="335"/>
+  </g>
+  <text x="72" y="624" fill="#a9a9a4" font-family="DM Sans, -apple-system, sans-serif" font-size="17">Zero unresolved catalogue records after normalisation  ·  Telegram listing, auction &amp; payment automation</text>
+</svg>
