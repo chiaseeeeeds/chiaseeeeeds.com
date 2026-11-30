@@ -246,10 +246,11 @@
     }
   }
 
-  // 2. Architectural Fluted Glass Light Canvas (replaces floating dots completely)
-  var canvas = document.querySelector('[data-flute-canvas]');
+  // 2. Organic Topographic Contour Map (C2 Perlin fBm + Marching Squares + cursor coordinate bend)
+  var canvas = document.querySelector('[data-topo-canvas]');
   var heroStage = document.querySelector('[data-hero-stage]');
-  var sweeps = [];
+  var waves = [];
+  var redrawStaticTopo = null;
 
   if (heroStage) {
     heroStage.addEventListener('click', function (e) {
@@ -261,10 +262,11 @@
         targetRgb = SCROLL_STOPS[heroHueOffset].slice();
       }
       if (!prefersReduced) {
-        sweeps.push({ x: e.clientX, radius: 12, alpha: 0.72 });
+        waves.push({ x: e.clientX, y: e.clientY, r: 0, amp: 0.24 });
       } else {
         activeRgb = targetRgb.slice();
         setCssTone(activeRgb);
+        if (redrawStaticTopo) redrawStaticTopo();
       }
     });
   }
@@ -274,121 +276,290 @@
     var width = 0;
     var height = 0;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var lightX = 0;
-    var lightTargetX = 0;
-    var lightY = 0;
-    var lightTargetY = 0;
-    var hasPointer = false;
+    var cell = 16;
+    var cols = 0;
+    var rows = 0;
+    var grid = new Float32Array(0);
 
-    function resizeFlutes() {
+    var ptrX = 0;
+    var ptrY = 0;
+    var ptrTargetX = 0;
+    var ptrTargetY = 0;
+    var ptrStrength = 0;
+    var ptrActive = false;
+
+    // Deterministic C2 gradient noise (Perlin) for authentic cartographic landforms
+    var perm = new Uint8Array(512);
+    var pSeed = 133742;
+    var pBase = new Uint8Array(256);
+    for (var pi = 0; pi < 256; pi++) pBase[pi] = pi;
+    for (var pj = 255; pj > 0; pj--) {
+      pSeed = (pSeed * 1664525 + 1013904223) >>> 0;
+      var swap = pSeed % (pj + 1);
+      var tmp = pBase[pj];
+      pBase[pj] = pBase[swap];
+      pBase[swap] = tmp;
+    }
+    for (var pk = 0; pk < 512; pk++) perm[pk] = pBase[pk & 255];
+
+    var GRADS = [
+      [1, 0], [-1, 0], [0, 1], [0, -1],
+      [0.7071, 0.7071], [-0.7071, 0.7071], [0.7071, -0.7071], [-0.7071, -0.7071]
+    ];
+
+    function gradDot(hash, x, y) {
+      var g = GRADS[hash & 7];
+      return g[0] * x + g[1] * y;
+    }
+
+    function noise2D(x, y) {
+      var xi = Math.floor(x);
+      var yi = Math.floor(y);
+      var xf = x - xi;
+      var yf = y - yi;
+      var X = xi & 255;
+      var Y = yi & 255;
+      var u = xf * xf * xf * (xf * (xf * 6 - 15) + 10);
+      var v = yf * yf * yf * (yf * (yf * 6 - 15) + 10);
+      var aa = perm[perm[X] + Y];
+      var ab = perm[perm[X] + Y + 1];
+      var ba = perm[perm[X + 1] + Y];
+      var bb = perm[perm[X + 1] + Y + 1];
+      var x1 = gradDot(aa, xf, yf) + u * (gradDot(ba, xf - 1, yf) - gradDot(aa, xf, yf));
+      var x2 = gradDot(ab, xf, yf - 1) + u * (gradDot(bb, xf - 1, yf - 1) - gradDot(ab, xf, yf - 1));
+      return x1 + v * (x2 - x1);
+    }
+
+    function fbm(x, y) {
+      return noise2D(x, y) * 0.72 + noise2D(x * 2.04 + 17.3, y * 2.04 - 9.1) * 0.28;
+    }
+
+    // 15 finely spaced elevation contour levels (every 4th is a crisp index contour)
+    var LEVELS = [];
+    for (var lv = -0.70; lv <= 0.72; lv += 0.10) {
+      LEVELS.push(Math.round(lv * 100) / 100);
+    }
+
+    function resizeTopo() {
       width = canvas.clientWidth || window.innerWidth;
       height = canvas.clientHeight || window.innerHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!hasPointer) {
-        lightX = width * 0.78;
-        lightTargetX = lightX;
-        lightY = height * 0.44;
-        lightTargetY = lightY;
+      cell = width < 680 ? 15 : 16;
+      cols = Math.ceil(width / cell) + 2;
+      rows = Math.ceil(height / cell) + 2;
+      grid = new Float32Array(cols * rows);
+      if (!ptrActive) {
+        ptrX = width * 0.74;
+        ptrY = height * 0.45;
+        ptrTargetX = ptrX;
+        ptrTargetY = ptrY;
       }
+      if (prefersReduced) drawTopo(0);
     }
 
-    resizeFlutes();
-    window.addEventListener('resize', resizeFlutes, { passive: true });
+    function lerpEdge(a, b, iso) {
+      var denom = b - a;
+      if (Math.abs(denom) < 1e-6) return 0.5;
+      var t = (iso - a) / denom;
+      return t < 0 ? 0 : (t > 1 ? 1 : t);
+    }
 
-    window.addEventListener('pointermove', function (e) {
-      lightTargetX = e.clientX;
-      lightTargetY = e.clientY;
-      hasPointer = true;
-    }, { passive: true });
-
-    window.addEventListener('pointerleave', function () {
-      hasPointer = false;
-    });
-
-    function drawFlutes(time) {
-      var t = (time || 0) * 0.00035;
-      ctx.clearRect(0, 0, width, height);
-
-      if (!hasPointer && !prefersReduced) {
-        lightTargetX = width * (0.76 + Math.sin(t) * 0.08);
-        lightTargetY = height * (0.45 + Math.cos(t * 0.8) * 0.06);
+    function drawTopo(time) {
+      // Skip expensive drawing while hero curtain is fully covered below fold
+      if (!prefersReduced && window.scrollY > height + 40) {
+        window.requestAnimationFrame(drawTopo);
+        return;
       }
 
-      lightX += (lightTargetX - lightX) * (prefersReduced ? 1 : 0.06);
-      lightY += (lightTargetY - lightY) * (prefersReduced ? 1 : 0.06);
+      var drift = (time || 0) * 0.000018;
+      ptrX += (ptrTargetX - ptrX) * (prefersReduced ? 1 : 0.09);
+      ptrY += (ptrTargetY - ptrY) * (prefersReduced ? 1 : 0.09);
+      ptrStrength += ((ptrActive ? 1 : 0) - ptrStrength) * (prefersReduced ? 1 : 0.075);
+
+      for (var wi = waves.length - 1; wi >= 0; wi--) {
+        waves[wi].r += 8.5;
+        waves[wi].amp *= 0.964;
+        if (waves[wi].amp < 0.008) waves.splice(wi, 1);
+      }
+
+      var freq = width < 680 ? 1 / 255 : 1 / 385;
+      var ptrRadius = width < 680 ? 130 : 215;
+      var ptrInv = 1 / (2 * ptrRadius * ptrRadius);
+      var hasPtr = ptrStrength > 0.006;
+      var waveCount = waves.length;
+
+      // Sample continuous 2D fBm topographic field with subtle domain bending around cursor
+      for (var r = 0; r < rows; r++) {
+        var y = r * cell;
+        var rowOffset = r * cols;
+        var dyPtr = y - ptrY;
+
+        for (var c = 0; c < cols; c++) {
+          var x = c * cell;
+          var sx = x;
+          var sy = y;
+          var elevShift = 0;
+
+          if (hasPtr) {
+            var dxPtr = x - ptrX;
+            var d2 = dxPtr * dxPtr + dyPtr * dyPtr;
+            if (d2 < ptrRadius * ptrRadius * 5.2) {
+              var falloff = Math.exp(-d2 * ptrInv) * ptrStrength;
+              // Gently bend existing contour lines outward around cursor (no artificial bullseye)
+              sx -= dxPtr * falloff * 0.24;
+              sy -= dyPtr * falloff * 0.24;
+              elevShift += falloff * 0.14;
+            }
+          }
+
+          var nx = sx * freq + 4.15 + drift;
+          var ny = sy * freq + 2.65 - drift * 0.65;
+          // Gentle domain warp for genuine sinuous cartographic curves
+          var warpX = noise2D(nx * 0.72 + 11.4, ny * 0.72 + 3.8) * 0.42;
+          var warpY = noise2D(nx * 0.72 - 5.2, ny * 0.72 + 19.1) * 0.42;
+          var val = fbm(nx + warpX, ny + warpY) + elevShift;
+
+          if (waveCount > 0) {
+            for (var wj = 0; wj < waveCount; wj++) {
+              var w = waves[wj];
+              var wd = Math.hypot(x - w.x, y - w.y) - w.r;
+              val += w.amp * Math.exp(-(wd * wd) / 4800);
+            }
+          }
+
+          grid[rowOffset + c] = val;
+        }
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
 
       var rC = Math.round(activeRgb[0]);
       var gC = Math.round(activeRgb[1]);
       var bC = Math.round(activeRgb[2]);
 
-      // Update horizontal architectural light sweeps on click
-      for (var si = sweeps.length - 1; si >= 0; si--) {
-        sweeps[si].radius += 26;
-        sweeps[si].alpha *= 0.945;
-        if (sweeps[si].alpha < 0.015) sweeps.splice(si, 1);
-      }
+      // Extract & stroke iso-elevation contour lines via Marching Squares
+      for (var li = 0; li < LEVELS.length; li++) {
+        var iso = LEVELS[li];
+        var isIndex = li % 4 === 2;
+        var baseAlpha = isIndex ? 0.175 : 0.082;
 
-      // Soft ambient specular wash on the right architectural plane
-      var wash = ctx.createRadialGradient(lightX, lightY, 10, lightX, lightY, Math.max(width * 0.48, 360));
-      wash.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',0.11)');
-      wash.addColorStop(0.45, 'rgba(' + rC + ',' + gC + ',' + bC + ',0.035)');
-      wash.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',0)');
-      ctx.fillStyle = wash;
-      ctx.fillRect(0, 0, width, height);
+        ctx.beginPath();
 
-      // Precision vertical fluted architectural glass ribs across the canvas
-      var step = width < 680 ? 22 : 28;
-      var startX = width < 680 ? width * 0.34 : width * 0.46;
+        for (var ry = 0; ry < rows - 1; ry++) {
+          var y0 = ry * cell;
+          var r0 = ry * cols;
+          var r1 = r0 + cols;
 
-      for (var x = startX; x < width + step; x += step) {
-        var fadeEdge = Math.min(1, Math.max(0, (x - startX) / (width * 0.16)));
-        var dist = Math.abs(x - lightX);
-        var beam = Math.max(0, 1 - dist / (width < 680 ? 200 : 340));
-        var easedBeam = beam * beam;
+          for (var cx = 0; cx < cols - 1; cx++) {
+            var tl = grid[r0 + cx];
+            var tr = grid[r0 + cx + 1];
+            var br = grid[r1 + cx + 1];
+            var bl = grid[r1 + cx];
 
-        var sweepBoost = 0;
-        for (var sj = 0; sj < sweeps.length; sj++) {
-          var sDist = Math.abs(Math.abs(x - sweeps[sj].x) - sweeps[sj].radius);
-          if (sDist < 90) {
-            sweepBoost += (1 - sDist / 90) * sweeps[sj].alpha * 0.32;
+            var mask =
+              (tl >= iso ? 8 : 0) |
+              (tr >= iso ? 4 : 0) |
+              (br >= iso ? 2 : 0) |
+              (bl >= iso ? 1 : 0);
+
+            if (mask === 0 || mask === 15) continue;
+
+            var x0 = cx * cell;
+            var tx, ty, rx, ryE, bx, by, lx, ly;
+
+            if (mask === 1 || mask === 14) {
+              lx = x0; ly = y0 + lerpEdge(tl, bl, iso) * cell;
+              bx = x0 + lerpEdge(bl, br, iso) * cell; by = y0 + cell;
+              ctx.moveTo(lx, ly); ctx.lineTo(bx, by);
+            } else if (mask === 2 || mask === 13) {
+              bx = x0 + lerpEdge(bl, br, iso) * cell; by = y0 + cell;
+              rx = x0 + cell; ryE = y0 + lerpEdge(tr, br, iso) * cell;
+              ctx.moveTo(bx, by); ctx.lineTo(rx, ryE);
+            } else if (mask === 3 || mask === 12) {
+              lx = x0; ly = y0 + lerpEdge(tl, bl, iso) * cell;
+              rx = x0 + cell; ryE = y0 + lerpEdge(tr, br, iso) * cell;
+              ctx.moveTo(lx, ly); ctx.lineTo(rx, ryE);
+            } else if (mask === 4 || mask === 11) {
+              tx = x0 + lerpEdge(tl, tr, iso) * cell; ty = y0;
+              rx = x0 + cell; ryE = y0 + lerpEdge(tr, br, iso) * cell;
+              ctx.moveTo(tx, ty); ctx.lineTo(rx, ryE);
+            } else if (mask === 6 || mask === 9) {
+              tx = x0 + lerpEdge(tl, tr, iso) * cell; ty = y0;
+              bx = x0 + lerpEdge(bl, br, iso) * cell; by = y0 + cell;
+              ctx.moveTo(tx, ty); ctx.lineTo(bx, by);
+            } else if (mask === 7 || mask === 8) {
+              tx = x0 + lerpEdge(tl, tr, iso) * cell; ty = y0;
+              lx = x0; ly = y0 + lerpEdge(tl, bl, iso) * cell;
+              ctx.moveTo(tx, ty); ctx.lineTo(lx, ly);
+            } else if (mask === 5 || mask === 10) {
+              var avg = (tl + tr + br + bl) * 0.25;
+              tx = x0 + lerpEdge(tl, tr, iso) * cell; ty = y0;
+              rx = x0 + cell; ryE = y0 + lerpEdge(tr, br, iso) * cell;
+              bx = x0 + lerpEdge(bl, br, iso) * cell; by = y0 + cell;
+              lx = x0; ly = y0 + lerpEdge(tl, bl, iso) * cell;
+              var connectMain = (mask === 5 && avg >= iso) || (mask === 10 && avg < iso);
+              if (connectMain) {
+                ctx.moveTo(tx, ty); ctx.lineTo(lx, ly);
+                ctx.moveTo(bx, by); ctx.lineTo(rx, ryE);
+              } else {
+                ctx.moveTo(tx, ty); ctx.lineTo(rx, ryE);
+                ctx.moveTo(lx, ly); ctx.lineTo(bx, by);
+              }
+            }
           }
         }
 
-        // Subtle fluted rib shading gradient
-        var ribAlpha = fadeEdge * (0.014 + easedBeam * 0.075 + sweepBoost * 0.45);
-        var ribGrad = ctx.createLinearGradient(x, 0, x + step * 0.85, 0);
-        ribGrad.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (ribAlpha * 1.35).toFixed(4) + ')');
-        ribGrad.addColorStop(0.28, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (ribAlpha * 0.25).toFixed(4) + ')');
-        ribGrad.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',0)');
-        ctx.fillStyle = ribGrad;
-        ctx.fillRect(x, 0, step * 0.85, height);
-
-        // Crisp 1px architectural specular edge line
-        var lineAlpha = fadeEdge * (0.045 + easedBeam * 0.22 + sweepBoost);
-        var lineGrad = ctx.createLinearGradient(0, Math.max(0, lightY - 380), 0, Math.min(height, lightY + 380));
-        lineGrad.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (lineAlpha * 0.22).toFixed(4) + ')');
-        lineGrad.addColorStop(0.5, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + lineAlpha.toFixed(4) + ')');
-        lineGrad.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (lineAlpha * 0.18).toFixed(4) + ')');
-        ctx.fillStyle = lineGrad;
-        ctx.fillRect(Math.round(x), 0, 1, height);
+        ctx.lineWidth = isIndex ? 1.1 : 0.72;
+        if (hasPtr) {
+          var strokeGrad = ctx.createRadialGradient(ptrX, ptrY, 0, ptrX, ptrY, ptrRadius * 1.65);
+          strokeGrad.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (baseAlpha + (isIndex ? 0.16 : 0.095) * ptrStrength).toFixed(3) + ')');
+          strokeGrad.addColorStop(0.55, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (baseAlpha + (isIndex ? 0.045 : 0.025) * ptrStrength).toFixed(3) + ')');
+          strokeGrad.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + baseAlpha.toFixed(3) + ')');
+          ctx.strokeStyle = strokeGrad;
+        } else {
+          ctx.strokeStyle = 'rgba(' + rC + ',' + gC + ',' + bC + ',' + baseAlpha.toFixed(3) + ')';
+        }
+        ctx.stroke();
       }
 
-      // Single crisp horizontal architectural horizon datum line
-      var datumGrad = ctx.createLinearGradient(startX, 0, width, 0);
-      datumGrad.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',0)');
-      datumGrad.addColorStop(0.35, 'rgba(' + rC + ',' + gC + ',' + bC + ',0.11)');
-      datumGrad.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',0.04)');
-      ctx.fillStyle = datumGrad;
-      ctx.fillRect(startX, Math.round(height * 0.5), width - startX, 1);
+      // Soft matte radial veil behind left headline block so typography stays razor-sharp
+      var vx = width < 680 ? width * 0.42 : width * 0.27;
+      var vy = height * 0.47;
+      var vr = width < 680 ? width * 0.76 : Math.min(width * 0.46, 560);
+      var veil = ctx.createRadialGradient(vx, vy, vr * 0.08, vx, vy, vr);
+      veil.addColorStop(0, 'rgba(24, 24, 24, 0.72)');
+      veil.addColorStop(0.58, 'rgba(24, 24, 24, 0.34)');
+      veil.addColorStop(1, 'rgba(24, 24, 24, 0)');
+      ctx.fillStyle = veil;
+      ctx.fillRect(0, 0, width, height);
 
       if (!prefersReduced) {
-        window.requestAnimationFrame(drawFlutes);
+        window.requestAnimationFrame(drawTopo);
       }
     }
 
-    drawFlutes(0);
+    redrawStaticTopo = function () { drawTopo(0); };
+
+    resizeTopo();
+    window.addEventListener('resize', resizeTopo, { passive: true });
+
+    window.addEventListener('pointermove', function (e) {
+      ptrTargetX = e.clientX;
+      ptrTargetY = e.clientY;
+      ptrActive = true;
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', function () {
+      ptrActive = false;
+    });
+
+    if (!prefersReduced) {
+      window.requestAnimationFrame(drawTopo);
+    }
   }
 
   // 3. Scroll-Coupled Hero Depth & Corner Anchor Separation
