@@ -6,10 +6,10 @@
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
-  // 1. Chromatic Palette & Scroll-Driven / Lens-Anchored Hue Engine (Move 1 + Move 3)
+  // 1. Chromatic Palette & Scroll-Driven / Lens-Anchored Hue Engine
   var SCROLL_STOPS = [
+    [152, 228, 222], // Glacier aqua (AI-first opening tone)
     [156, 230, 182], // Seafoam mint
-    [152, 228, 222], // Glacier aqua
     [155, 195, 235], // Architectural sky
     [236, 203, 155], // Editorial apricot
     [235, 160, 180]  // Blush rose
@@ -17,76 +17,71 @@
 
   var LENS_CONFIG = {
     general: {
-      label: 'General',
-      rgb: null, // Uses smooth scroll-coupled chromatic progression
-      heroSubtitle: 'working across applied AI, public policy, and product prototyping in Singapore.',
+      label: 'Overview',
+      rgb: null, // Scroll-coupled chromatic progression
+      heroSubtitle: 'building human-in-the-loop AI workflows, evaluation harnesses, and software prototypes in Singapore.',
       typer: [
         'builds AI workflows that hold up',
-        'studies public policy at NTU',
-        'is an Enterprise SG scholar',
+        'tests LLM outputs against real operators',
+        'turns messy processes into structured tools',
+        'prototypes end-to-end AI systems fast',
+        'bridges applied AI and public policy',
+        'is an Enterprise SG scholar at NTU',
+        'won UNGPT-able shipping a CRM',
         'loves a good, juicy font',
         'lives in Singapore',
-        'digs this dynamic color scheme',
-        'won UNGPT-able shipping a CRM',
-        'co-founded a design agency called BUZK',
-        'plays TFT around #300 in SEA',
-        'has traded markets for 7+ years',
         'appreciates you for reading this'
       ],
-      thesis: 'Started in advertising and visual craft, moved into public policy and entrepreneurship at NTU, and kept turning ambiguous, document-heavy workflows into tested prototypes.',
-      order: ['esg', 'mirrocart', 'oero', 'circles', 'tcg', 'gsf'],
-      featured: ['esg', 'mirrocart', 'oero', 'circles', 'tcg', 'gsf'],
+      thesis: 'Focused on applied AI systems that survive real-world use: translating ambiguous, document-heavy workflows into structured LLM pipelines, OCR and schema checks, officer UAT, and functional product prototypes.',
+      visible: ['esg', 'tcg', 'mirrocart', 'oero', 'circles', 'gsf'],
       roleFilter: 'all'
     },
     ai: {
       label: 'Applied AI',
       rgb: [152, 228, 222],
-      heroSubtitle: 'prototyping human-in-the-loop AI workflows, OCR pipelines, and software products in Singapore.',
+      heroSubtitle: 'designing human-in-the-loop AI workbenches, OCR resolvers, and tested product prototypes in Singapore.',
       typer: [
         'builds AI workflows that hold up',
-        'tests prototypes against real operators',
-        'won UNGPT-able shipping a CRM',
-        'normalises messy data into clean schemas',
+        'tests LLM outputs against real operators',
+        'normalises noisy data into clean schemas',
         'prototyped in OPUS, Plumber, and TypeScript',
-        'loves a good, juicy font'
+        'won UNGPT-able shipping a CRM',
+        'lives in Singapore'
       ],
-      thesis: 'Focused on the seam between messy human processes and reliable AI execution: requirements discovery, rapid prototyping, OCR and schema validation, officer UAT, and knowing when to rebuild v1 from scratch.',
-      order: ['esg', 'tcg', 'oero', 'mirrocart', 'circles', 'gsf'],
-      featured: ['esg', 'tcg', 'oero', 'mirrocart', 'circles'],
+      thesis: 'Specialises in turning unwritten human processes into testable AI prototypes: requirements discovery, dual-tier OCR and schema validation, human-in-the-loop review gates, regression triage, and knowing when to rebuild v1 from scratch.',
+      visible: ['esg', 'tcg', 'oero', 'mirrocart', 'circles'],
       roleFilter: 'ai'
     },
     policy: {
       label: 'Policy',
       rgb: [155, 195, 235],
-      heroSubtitle: 'studying Public Policy and Global Affairs at NTU and building operational policy tools in Singapore.',
+      heroSubtitle: 'combining Public Policy and Global Affairs at NTU with applied AI tooling for public-sector teams in Singapore.',
       typer: [
-        'studies public policy at NTU',
-        'is an Enterprise SG scholar',
+        'bridges public policy and applied AI',
+        'is an Enterprise SG scholar at NTU',
+        'builds AI workbenches for policy officers',
         'spent spring 2026 on exchange at Bilkent',
         'maps regulatory and market evidence',
-        'builds AI workbenches for policy officers',
         'lives in Singapore'
       ],
-      thesis: 'Enterprise Singapore Global Executive Scholar studying Public Policy and Global Affairs (Honours) with a Minor in Entrepreneurship, combining regional market research with hands-on operational tooling.',
-      order: ['esg', 'gsf', 'tcg', 'oero', 'mirrocart', 'circles'],
-      featured: ['esg', 'gsf'],
+      thesis: 'Enterprise Singapore Global Executive Scholar pursuing Public Policy and Global Affairs (Honours) with a Minor in Entrepreneurship, pairing Southeast Asia regulatory research with hands-on AI workflow tools.',
+      visible: ['esg', 'tcg', 'gsf'],
       roleFilter: 'policy'
     },
     brand: {
       label: 'Brand',
       rgb: [236, 203, 155],
-      heroSubtitle: 'shaping brand systems, consumer product interfaces, and visual campaigns from Singapore.',
+      heroSubtitle: 'pairing consumer product prototyping with earlier brand systems, design agency delivery, and media leadership.',
       typer: [
         'co-founded a design agency called BUZK',
         'loves a good, juicy font',
         'built marketing from scratch at Icebar and Sohoapp',
         'led NDP 2024 fireworks media coverage',
         'prototyped MirroCart and Circles',
-        'digs this dynamic color scheme'
+        'lives in Singapore'
       ],
-      thesis: 'Grounded in Advertising and Public Relations, agency co-founding at BUZK, national service film leadership, and ground-up brand and SEO growth before expanding into interactive software prototyping.',
-      order: ['mirrocart', 'gsf', 'circles', 'oero', 'esg', 'tcg'],
-      featured: ['mirrocart', 'gsf', 'circles', 'oero'],
+      thesis: 'Trained in Advertising and Public Relations before expanding into public policy and applied AI, with hands-on roots across agency brand systems at BUZK, national service film leadership, and ground-up SEO growth.',
+      visible: ['mirrocart', 'gsf', 'circles', 'oero'],
       roleFilter: 'brand'
     }
   };
@@ -99,33 +94,51 @@
       logoFit: false,
       paragraphs: [
         'Designed, built, and iteratively tested two internal AI-assisted workbenches end to end: one converting international policy emails, concept notes, and legacy project records into editable 15-section Word briefs, and another supporting figure verification across financial statements.',
-        'Prototyped early versions with GovTech OPUS, Plumber, and Microsoft Power Automate before discarding and rebuilding the workflow six weeks in to fix usability and maintainability issues uncovered during officer testing.',
+        'Prototyped early versions with GovTech OPUS, Plumber, and Microsoft Power Automate before discarding and rebuilding the workflow six weeks in to resolve officer usability and maintainability gaps.',
         'Standardised a legacy project database into an LLM-friendly schema with validate, preview, commit, verify, and audit states alongside unresolved-item review queues. Also supported regional MSME standards-adoption survey design with EY and the Enterprise Singapore project team.'
       ],
       facts: [
         ['Official title', 'Policy Intern (AI automation focus)'],
         ['Stack', 'TypeScript, Supabase, OCR, JSON schema validation'],
-        ['Early tools', 'GovTech OPUS, Plumber, Microsoft Power Automate'],
-        ['Validation', '518 automated tests passing across 18 files (final suite for work led)']
+        ['Early prototyping', 'GovTech OPUS, Plumber, Microsoft Power Automate'],
+        ['Validation', '518 automated tests passing across 18 files (final suite for work led)'],
+        ['Access', 'Internal government prototypes (architecture schematic shown)']
       ],
       ctaLabel: null,
       ctaUrl: null
     },
+    tcg: {
+      title: 'Telegram TCG Engine',
+      meta: 'Apr to May 2026  ·  Self-directed Python and OCR workflow',
+      preview: 'files/previews/tcg-blueprint.svg',
+      logoFit: false,
+      paragraphs: [
+        'Built an AI-assisted Python and Supabase workflow automating Telegram trading-card listings, auctions, and catalogue matching with atomic database operations.',
+        'Paired OpenAI gpt-4o-mini OCR with a Tesseract fallback, processed 172 of 172 source files into 20,202 staging rows and 19,917 normalised card identities with zero unlinked records, and wrote a synthetic exact-identifier text-resolver evaluation harness recording 100 of 100 text cases and 5 of 5 manifest checks.'
+      ],
+      facts: [
+        ['Stack', 'Python, Supabase/Postgres, gpt-4o-mini, Tesseract'],
+        ['Catalogue', '19,917 normalised identities from 172 source files'],
+        ['Evaluation', '100/100 synthetic exact-identifier text checks']
+      ],
+      ctaLabel: 'View GitHub profile',
+      ctaUrl: 'https://github.com/chiaseeeeeds'
+    },
     mirrocart: {
       title: 'MirroCart',
-      meta: 'May 2026  ·  Self-directed product prototype',
+      meta: 'May 2026  ·  Self-directed interactive product prototype',
       preview: 'files/previews/mirrocart.jpg',
       logoFit: false,
       paragraphs: [
-        'Designed and built an interactive fashion-shopping prototype letting shoppers swap accessories, tops, shoes, and standing or seated views on a persistent outfit model, then move cleanly across daily looks, saved fits, and an outfit cart.',
-        'Built as a responsive frontend product simulation with structured pose state, reduced-motion handling, a Supabase waitlist schema with insert-only row-level security guidance, and local storage fallback.'
+        'Designed and built an interactive fashion-shopping prototype where shoppers swap accessories, tops, shoes, and standing or seated poses on a persistent outfit model, then move cleanly across daily looks, saved fits, and an outfit cart.',
+        'Built as a responsive frontend product simulation with structured pose state, reduced-motion handling, and a local storage fallback so the core mirror interaction remains explorable even with the backend waitlist retired.'
       ],
       facts: [
         ['Context', 'Self-directed product prototype'],
-        ['Stack', 'Responsive HTML, CSS, JavaScript, Supabase'],
-        ['Status', 'Public interactive frontend simulation']
+        ['Stack', 'Responsive HTML, CSS, JavaScript, Supabase waitlist schema'],
+        ['Status', 'Frontend mirror demo live (backend database archived; no sign-in needed)']
       ],
-      ctaLabel: 'Open live MirroCart prototype',
+      ctaLabel: 'Open frontend mirror demo',
       ctaUrl: 'https://mirrocart.netlify.app/'
     },
     oero: {
@@ -140,10 +153,11 @@
       facts: [
         ['Role', 'Overall champion, team lead, product builder'],
         ['Stack', 'Vite, React, TypeScript, Tailwind CSS, Supabase SQL'],
-        ['Attribution', 'AI-assisted team build (prototype content is demo copy)']
+        ['Attribution', 'AI-assisted team build (landing copy is demo content)'],
+        ['Status', 'Archived prototype (UI capture shown; Supabase backend retired)']
       ],
-      ctaLabel: 'Open live Oero prototype',
-      ctaUrl: 'https://oero.netlify.app/'
+      ctaLabel: null,
+      ctaUrl: null
     },
     circles: {
       title: 'Circles',
@@ -156,28 +170,11 @@
       ],
       facts: [
         ['Context', 'AI-assisted personal product build'],
-        ['Stack', 'Next.js 15, React 19, TypeScript, Framer Motion'],
-        ['Backend', 'Supabase Auth, Postgres, Realtime']
+        ['Stack', 'Next.js 15, React 19, TypeScript, Framer Motion, Supabase'],
+        ['Status', 'Archived prototype (UI capture shown; sign-in backend retired)']
       ],
-      ctaLabel: 'Open live Circles prototype',
-      ctaUrl: 'https://yourcircles.netlify.app/'
-    },
-    tcg: {
-      title: 'Telegram TCG Engine',
-      meta: 'Apr to May 2026  ·  Self-directed Python and OCR workflow',
-      preview: 'files/previews/tcg-blueprint.svg',
-      logoFit: false,
-      paragraphs: [
-        'Built an AI-assisted Python and Supabase workflow automating Telegram trading-card listings, auctions, and catalogue resolution using atomic database operations.',
-        'Paired OpenAI gpt-4o-mini OCR with a Tesseract fallback, processed 172 of 172 source files into 20,202 staging rows and 19,917 normalised card identities with zero unlinked records, and wrote a synthetic exact-identifier text-resolver evaluation harness recording 100 of 100 text cases and 5 of 5 manifest checks.'
-      ],
-      facts: [
-        ['Stack', 'Python, Supabase/Postgres, gpt-4o-mini, Tesseract'],
-        ['Catalogue', '19,917 normalised identities from 172 source files'],
-        ['Evaluation', '100/100 synthetic text-resolver checks']
-      ],
-      ctaLabel: 'View GitHub profile',
-      ctaUrl: 'https://github.com/chiaseeeeeds'
+      ctaLabel: null,
+      ctaUrl: null
     },
     gsf: {
       title: 'Global Startup Fest 2022',
@@ -200,9 +197,9 @@
   };
 
   var currentLens = 'general';
-  var heroHueOffset = prefersReduced ? 0 : Math.floor(Math.random() * SCROLL_STOPS.length);
-  var activeRgb = SCROLL_STOPS[heroHueOffset].slice();
-  var targetRgb = SCROLL_STOPS[heroHueOffset].slice();
+  var heroHueOffset = 0;
+  var activeRgb = SCROLL_STOPS[0].slice();
+  var targetRgb = SCROLL_STOPS[0].slice();
 
   function setCssTone(rgb) {
     var r = Math.round(rgb[0]);
@@ -236,12 +233,11 @@
     targetRgb = lerpRgb(c1, c2, frac);
   }
 
-  // Smooth tone interpolation loop (keeps scroll color shifts silky, never abrupt)
   function tickTone() {
     var diff = Math.abs(targetRgb[0] - activeRgb[0]) + Math.abs(targetRgb[1] - activeRgb[1]) + Math.abs(targetRgb[2] - activeRgb[2]);
     if (diff > 0.4) {
       for (var i = 0; i < 3; i++) {
-        activeRgb[i] += (targetRgb[i] - activeRgb[i]) * (prefersReduced ? 1 : 0.085);
+        activeRgb[i] += (targetRgb[i] - activeRgb[i]) * (prefersReduced ? 1 : 0.08);
       }
       setCssTone(activeRgb);
     }
@@ -250,10 +246,10 @@
     }
   }
 
-  // 2. Living Golden-Angle Phyllotaxis Seed Field Canvas (Hero)
-  var canvas = document.querySelector('[data-seed-canvas]');
+  // 2. Architectural Fluted Glass Light Canvas (replaces floating dots completely)
+  var canvas = document.querySelector('[data-flute-canvas]');
   var heroStage = document.querySelector('[data-hero-stage]');
-  var ripples = [];
+  var sweeps = [];
 
   if (heroStage) {
     heroStage.addEventListener('click', function (e) {
@@ -265,7 +261,7 @@
         targetRgb = SCROLL_STOPS[heroHueOffset].slice();
       }
       if (!prefersReduced) {
-        ripples.push({ x: e.clientX, y: e.clientY, radius: 10, alpha: 0.75 });
+        sweeps.push({ x: e.clientX, radius: 12, alpha: 0.72 });
       } else {
         activeRgb = targetRgb.slice();
         setCssTone(activeRgb);
@@ -275,158 +271,124 @@
 
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
-    var seeds = [];
-    var pointer = { x: -9999, y: -9999, active: false };
     var width = 0;
     var height = 0;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+    var lightX = 0;
+    var lightTargetX = 0;
+    var lightY = 0;
+    var lightTargetY = 0;
+    var hasPointer = false;
 
-    function buildSeedField() {
+    function resizeFlutes() {
       width = canvas.clientWidth || window.innerWidth;
       height = canvas.clientHeight || window.innerHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      seeds = [];
-      var count = width < 680 ? 92 : 190;
-      var cx = width < 680 ? width * 0.78 : width * 0.76;
-      var cy = width < 680 ? height * 0.27 : height * 0.47;
-      var spread = Math.min(width, height) * (width < 680 ? 0.042 : 0.036);
-
-      for (var i = 1; i <= count; i++) {
-        var r = spread * Math.sqrt(i);
-        var theta = i * GOLDEN_ANGLE;
-        var ox = cx + r * Math.cos(theta);
-        var oy = cy + r * Math.sin(theta);
-        seeds.push({
-          ox: ox,
-          oy: oy,
-          x: ox,
-          y: oy,
-          vx: 0,
-          vy: 0,
-          angle: theta,
-          size: 2.0 + (i / count) * 2.2,
-          phase: i * 0.19
-        });
+      if (!hasPointer) {
+        lightX = width * 0.78;
+        lightTargetX = lightX;
+        lightY = height * 0.44;
+        lightTargetY = lightY;
       }
     }
 
-    buildSeedField();
-    window.addEventListener('resize', buildSeedField, { passive: true });
+    resizeFlutes();
+    window.addEventListener('resize', resizeFlutes, { passive: true });
 
     window.addEventListener('pointermove', function (e) {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
+      lightTargetX = e.clientX;
+      lightTargetY = e.clientY;
+      hasPointer = true;
     }, { passive: true });
 
     window.addEventListener('pointerleave', function () {
-      pointer.active = false;
+      hasPointer = false;
     });
 
-    function drawSeeds(time) {
-      var t = (time || 0) * 0.0005;
+    function drawFlutes(time) {
+      var t = (time || 0) * 0.00035;
       ctx.clearRect(0, 0, width, height);
+
+      if (!hasPointer && !prefersReduced) {
+        lightTargetX = width * (0.76 + Math.sin(t) * 0.08);
+        lightTargetY = height * (0.45 + Math.cos(t * 0.8) * 0.06);
+      }
+
+      lightX += (lightTargetX - lightX) * (prefersReduced ? 1 : 0.06);
+      lightY += (lightTargetY - lightY) * (prefersReduced ? 1 : 0.06);
 
       var rC = Math.round(activeRgb[0]);
       var gC = Math.round(activeRgb[1]);
       var bC = Math.round(activeRgb[2]);
 
-      for (var ri = ripples.length - 1; ri >= 0; ri--) {
-        var rp = ripples[ri];
-        rp.radius += 16;
-        rp.alpha *= 0.94;
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (rp.alpha * 0.45).toFixed(3) + ')';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-        if (rp.alpha < 0.02) ripples.splice(ri, 1);
+      // Update horizontal architectural light sweeps on click
+      for (var si = sweeps.length - 1; si >= 0; si--) {
+        sweeps[si].radius += 26;
+        sweeps[si].alpha *= 0.945;
+        if (sweeps[si].alpha < 0.015) sweeps.splice(si, 1);
       }
 
-      for (var i = 0; i < seeds.length; i++) {
-        var s = seeds[i];
-        var breatheX = prefersReduced ? 0 : Math.cos(t + s.phase) * 3.2;
-        var breatheY = prefersReduced ? 0 : Math.sin(t * 1.1 + s.phase) * 3.2;
-        var tx = s.ox + breatheX;
-        var ty = s.oy + breatheY;
+      // Soft ambient specular wash on the right architectural plane
+      var wash = ctx.createRadialGradient(lightX, lightY, 10, lightX, lightY, Math.max(width * 0.48, 360));
+      wash.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',0.11)');
+      wash.addColorStop(0.45, 'rgba(' + rC + ',' + gC + ',' + bC + ',0.035)');
+      wash.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',0)');
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, width, height);
 
-        if (pointer.active && !prefersReduced) {
-          var dx = s.x - pointer.x;
-          var dy = s.y - pointer.y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 170 && dist > 0.1) {
-            var force = ((170 - dist) / 170) * 24;
-            tx += (dx / dist) * force;
-            ty += (dy / dist) * force;
+      // Precision vertical fluted architectural glass ribs across the canvas
+      var step = width < 680 ? 22 : 28;
+      var startX = width < 680 ? width * 0.34 : width * 0.46;
+
+      for (var x = startX; x < width + step; x += step) {
+        var fadeEdge = Math.min(1, Math.max(0, (x - startX) / (width * 0.16)));
+        var dist = Math.abs(x - lightX);
+        var beam = Math.max(0, 1 - dist / (width < 680 ? 200 : 340));
+        var easedBeam = beam * beam;
+
+        var sweepBoost = 0;
+        for (var sj = 0; sj < sweeps.length; sj++) {
+          var sDist = Math.abs(Math.abs(x - sweeps[sj].x) - sweeps[sj].radius);
+          if (sDist < 90) {
+            sweepBoost += (1 - sDist / 90) * sweeps[sj].alpha * 0.32;
           }
         }
 
-        for (var rj = 0; rj < ripples.length; rj++) {
-          var rObj = ripples[rj];
-          var rdx = s.x - rObj.x;
-          var rdy = s.y - rObj.y;
-          var rDist = Math.sqrt(rdx * rdx + rdy * rdy);
-          var band = Math.abs(rDist - rObj.radius);
-          if (band < 48 && rDist > 0.1) {
-            var push = ((48 - band) / 48) * 14 * rObj.alpha;
-            tx += (rdx / rDist) * push;
-            ty += (rdy / rDist) * push;
-          }
-        }
+        // Subtle fluted rib shading gradient
+        var ribAlpha = fadeEdge * (0.014 + easedBeam * 0.075 + sweepBoost * 0.45);
+        var ribGrad = ctx.createLinearGradient(x, 0, x + step * 0.85, 0);
+        ribGrad.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (ribAlpha * 1.35).toFixed(4) + ')');
+        ribGrad.addColorStop(0.28, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (ribAlpha * 0.25).toFixed(4) + ')');
+        ribGrad.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',0)');
+        ctx.fillStyle = ribGrad;
+        ctx.fillRect(x, 0, step * 0.85, height);
 
-        s.vx = (s.vx + (tx - s.x) * 0.08) * 0.78;
-        s.vy = (s.vy + (ty - s.y) * 0.08) * 0.78;
-        s.x += s.vx;
-        s.y += s.vy;
+        // Crisp 1px architectural specular edge line
+        var lineAlpha = fadeEdge * (0.045 + easedBeam * 0.22 + sweepBoost);
+        var lineGrad = ctx.createLinearGradient(0, Math.max(0, lightY - 380), 0, Math.min(height, lightY + 380));
+        lineGrad.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (lineAlpha * 0.22).toFixed(4) + ')');
+        lineGrad.addColorStop(0.5, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + lineAlpha.toFixed(4) + ')');
+        lineGrad.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (lineAlpha * 0.18).toFixed(4) + ')');
+        ctx.fillStyle = lineGrad;
+        ctx.fillRect(Math.round(x), 0, 1, height);
       }
 
-      if (pointer.active && !prefersReduced) {
-        ctx.lineWidth = 0.7;
-        for (var a = 0; a < seeds.length; a++) {
-          var sa = seeds[a];
-          var pDist = Math.hypot(sa.x - pointer.x, sa.y - pointer.y);
-          if (pDist > 200) continue;
-          for (var b = a + 1; b < seeds.length; b++) {
-            var sb = seeds[b];
-            var pairDist = Math.hypot(sa.x - sb.x, sa.y - sb.y);
-            if (pairDist < 56) {
-              var lineAlpha = (1 - pairDist / 56) * (1 - pDist / 200) * 0.36;
-              ctx.beginPath();
-              ctx.moveTo(sa.x, sa.y);
-              ctx.lineTo(sb.x, sb.y);
-              ctx.strokeStyle = 'rgba(' + rC + ',' + gC + ',' + bC + ',' + lineAlpha.toFixed(3) + ')';
-              ctx.stroke();
-            }
-          }
-        }
-      }
-
-      for (var k = 0; k < seeds.length; k++) {
-        var sd = seeds[k];
-        var prox = pointer.active ? Math.max(0, 1 - Math.hypot(sd.x - pointer.x, sd.y - pointer.y) / 200) : 0;
-        var alpha = 0.16 + prox * 0.56;
-        var rot = sd.angle + (pointer.active ? prox * 0.6 : 0);
-
-        ctx.save();
-        ctx.translate(sd.x, sd.y);
-        ctx.rotate(rot);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, sd.size * (1.35 + prox * 0.3), sd.size * 0.6, 0, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + rC + ',' + gC + ',' + bC + ',' + alpha.toFixed(3) + ')';
-        ctx.fill();
-        ctx.restore();
-      }
+      // Single crisp horizontal architectural horizon datum line
+      var datumGrad = ctx.createLinearGradient(startX, 0, width, 0);
+      datumGrad.addColorStop(0, 'rgba(' + rC + ',' + gC + ',' + bC + ',0)');
+      datumGrad.addColorStop(0.35, 'rgba(' + rC + ',' + gC + ',' + bC + ',0.11)');
+      datumGrad.addColorStop(1, 'rgba(' + rC + ',' + gC + ',' + bC + ',0.04)');
+      ctx.fillStyle = datumGrad;
+      ctx.fillRect(startX, Math.round(height * 0.5), width - startX, 1);
 
       if (!prefersReduced) {
-        window.requestAnimationFrame(drawSeeds);
+        window.requestAnimationFrame(drawFlutes);
       }
     }
 
-    drawSeeds(0);
+    drawFlutes(0);
   }
 
   // 3. Scroll-Coupled Hero Depth & Corner Anchor Separation
@@ -468,7 +430,7 @@
   window.addEventListener('scroll', syncScroll, { passive: true });
   window.addEventListener('resize', syncScroll, { passive: true });
 
-  // 4. Lens-Aware Kinetic Typer (restarts cleanly when switching editorial lenses)
+  // 4. Lens-Aware Kinetic Typer
   var typerEl = document.querySelector('[data-typer-text]');
   var typerTimer = null;
 
@@ -512,6 +474,7 @@
   var heroSubtitleEl = document.querySelector('[data-hero-subtitle]');
   var thesisEl = document.querySelector('[data-colophon-thesis]');
   var indexContainer = document.querySelector('[data-broadsheet-index]');
+  var allProjectRows = Array.prototype.slice.call(document.querySelectorAll('[data-project-row]'));
   var roleItems = document.querySelectorAll('[data-role-tags]');
   var copyLensBtn = document.querySelector('[data-copy-lens]');
 
@@ -529,18 +492,20 @@
 
     startTyper(cfg.typer);
 
-    // Re-order and emphasize project rows according to lens
+    // Cleanly show and order matching projects at full contrast (zero lone dimmed rows)
     if (indexContainer) {
-      cfg.order.forEach(function (projId) {
+      allProjectRows.forEach(function (row) {
+        row.classList.add('is-hidden');
+      });
+      cfg.visible.forEach(function (projId) {
         var row = indexContainer.querySelector('[data-project-row="' + projId + '"]');
         if (row) {
+          row.classList.remove('is-hidden');
           indexContainer.appendChild(row);
-          row.classList.toggle('is-dimmed', cfg.featured.indexOf(projId) === -1);
         }
       });
     }
 
-    // Soft-emphasize roles relevant to the selected lens without hiding career continuity
     roleItems.forEach(function (item) {
       var tags = (item.getAttribute('data-role-tags') || '').split(/\s+/);
       var dimmed = cfg.roleFilter !== 'all' && tags.indexOf(cfg.roleFilter) === -1;
@@ -588,7 +553,7 @@
     });
   }
 
-  // 6. Cursor-Floating Inertia Real Preview Plate (Desktop hover over broadsheet rows)
+  // 6. Cursor-Floating Inertia Real Preview Plate (Desktop hover; omitted on GSF per preference)
   var hoverPlate = document.querySelector('[data-hover-plate]');
   var hoverImg = document.querySelector('[data-hover-plate-img]');
   var projectTriggers = document.querySelectorAll('[data-open-project]');
@@ -620,10 +585,14 @@
       btn.addEventListener('pointerenter', function (e) {
         var id = btn.getAttribute('data-open-project');
         var proj = PROJECTS[id];
-        if (!proj) return;
+        if (!proj || proj.logoFit) {
+          hpVisible = false;
+          hoverPlate.classList.remove('is-visible');
+          return;
+        }
         hoverImg.src = proj.preview;
         hoverImg.alt = proj.title + ' preview';
-        hoverPlate.classList.toggle('is-logo-fit', Boolean(proj.logoFit));
+        hoverPlate.classList.remove('is-logo-fit');
 
         var offsetX = e.clientX + 28;
         if (offsetX + 380 > window.innerWidth) offsetX = e.clientX - 396;
@@ -638,6 +607,7 @@
       });
 
       btn.addEventListener('pointermove', function (e) {
+        if (!hpVisible) return;
         var offsetX = e.clientX + 28;
         if (offsetX + 380 > window.innerWidth) offsetX = e.clientX - 396;
         hpTargetX = offsetX;
@@ -719,9 +689,10 @@
 
   function stepDrawer(delta) {
     if (!activeProjectId) return;
-    var order = LENS_CONFIG[currentLens].order;
-    var idx = order.indexOf(activeProjectId);
-    var nextId = order[(idx + delta + order.length) % order.length];
+    var list = LENS_CONFIG[currentLens].visible;
+    var idx = list.indexOf(activeProjectId);
+    if (idx === -1) idx = 0;
+    var nextId = list[(idx + delta + list.length) % list.length];
     openDrawer(nextId);
   }
 
@@ -800,8 +771,6 @@
       }
     } else if (action === 'url') {
       window.location.href = value;
-    } else if (action === 'ext') {
-      window.open(value, '_blank', 'noopener,noreferrer');
     }
   }
 
@@ -898,7 +867,7 @@
     });
   }
 
-  // Boot: read ?lens= query parameter on load, apply tone, start smooth loop
+  // Boot
   var urlParams = new URLSearchParams(window.location.search);
   var initialLens = (urlParams.get('lens') || 'general').toLowerCase();
   if (document.querySelector('[data-broadsheet-index]')) {

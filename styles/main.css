@@ -230,7 +230,7 @@ ul {
   cursor: pointer;
 }
 
-.seed-canvas {
+.flute-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -522,15 +522,10 @@ ul {
 
 .broadsheet-row {
   border-bottom: 1px solid var(--border-on-tone);
-  transition: opacity 260ms var(--spring);
 }
 
-.broadsheet-row.is-dimmed {
-  opacity: 0.48;
-}
-
-.broadsheet-row.is-dimmed:hover {
-  opacity: 1;
+.broadsheet-row.is-hidden {
+  display: none;
 }
 
 .broadsheet-trigger {
