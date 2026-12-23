@@ -23,6 +23,7 @@
       typer: [
         'builds AI workflows that hold up',
         'built an agent-to-agent planning board',
+        'consults on brand identity and AI Brand OS',
         'tests LLM outputs against real operators',
         'turns messy processes into structured tools',
         'prototypes end-to-end AI systems fast',
@@ -33,8 +34,8 @@
         'lives in Singapore',
         'appreciates you for reading this'
       ],
-      thesis: 'Focused on applied AI systems that survive real-world use: translating ambiguous, document-heavy workflows into structured LLM pipelines, multi-agent permission boundaries, OCR and schema checks, officer UAT, and functional product prototypes.',
-      visible: ['musefriends', 'esg', 'tcg', 'mirrocart', 'oero', 'circles', 'gsf'],
+      thesis: 'Focused on applied AI systems that survive real-world use: translating ambiguous, document-heavy workflows into structured LLM pipelines, multi-agent permission boundaries, AI-native brand operating systems, OCR and schema checks, and functional product prototypes.',
+      visible: ['musefriends', 'spillt', 'esg', 'tcg', 'mirrocart', 'oero', 'circles', 'gsf'],
       roleFilter: 'all'
     },
     ai: {
@@ -50,8 +51,8 @@
         'won UNGPT-able shipping a CRM',
         'lives in Singapore'
       ],
-      thesis: 'Specialises in turning unwritten human processes into testable AI prototypes: requirements discovery, agent-to-agent prompt-injection isolation, dual-tier OCR and schema validation, human-in-the-loop review gates, regression triage, and knowing when to rebuild v1 from scratch.',
-      visible: ['musefriends', 'esg', 'tcg', 'oero', 'mirrocart', 'circles'],
+      thesis: 'Specialises in turning unwritten human processes into testable AI prototypes: requirements discovery, agent-to-agent prompt-injection isolation, autonomous Brand OS guardrails, dual-tier OCR and schema validation, human-in-the-loop review gates, and regression triage.',
+      visible: ['musefriends', 'spillt', 'esg', 'tcg', 'oero', 'mirrocart', 'circles'],
       roleFilter: 'ai'
     },
     policy: {
@@ -73,8 +74,9 @@
     brand: {
       label: 'Brand',
       rgb: [236, 203, 155],
-      heroSubtitle: 'pairing consumer product prototyping with earlier brand systems, design agency delivery, and media leadership.',
+      heroSubtitle: 'consulting on brand identity systems, tactile packaging direction, and AI-native Brand Operating Systems in Singapore.',
       typer: [
+        'consults on brand identity and AI Brand OS',
         'co-founded a design agency called BUZK',
         'loves a good, juicy font',
         'built marketing from scratch at Icebar and Sohoapp',
@@ -82,8 +84,8 @@
         'prototyped MirroCart and Circles',
         'lives in Singapore'
       ],
-      thesis: 'Trained in Advertising and Public Relations before expanding into public policy and applied AI, with hands-on roots across agency brand systems at BUZK, national service film leadership, and ground-up SEO growth.',
-      visible: ['mirrocart', 'musefriends', 'gsf', 'circles', 'oero'],
+      thesis: 'Independent branding consultant trained in Advertising and Public Relations before expanding into public policy and applied AI, pairing visual identity craft and packaging direction with AI-native brand governance systems.',
+      visible: ['spillt', 'mirrocart', 'musefriends', 'gsf', 'circles', 'oero'],
       roleFilter: 'brand'
     }
   };
@@ -107,6 +109,26 @@
       ],
       ctaLabel: 'View source on GitHub',
       ctaUrl: 'https://github.com/chiaseeeeeds/muse-friends'
+    },
+    spillt: {
+      title: 'SpillT',
+      meta: 'Dec 2026  ·  Independent Branding Consultant  ·  Liftea Pte Ltd, Singapore',
+      preview: 'files/previews/spillt.jpg',
+      logoFit: false,
+      paragraphs: [
+        'Engaged as independent branding consultant for SpillT, a small-batch tea-infused cookie brand in Singapore. Re-architected an early brief into the locked Teapot-T identity system: a wordmark where the capital T doubles as a teapot silhouette pouring one Persimmon drop (#FF6A3D), engineered to scale across 32px social avatars, brass cookie stamps, packaging, and future tea café signage.',
+        'Delivered a complete 4K/SVG production logo suite, eight specification visual boards covering packaging (matte lavender PULL TO SPILL box, inside-lid reveal, 5-flavour batch cards), natural-daylight photography art direction, social grid templates, and human-readable visual brand guidelines.',
+        'Extended the consultancy beyond a static PDF by engineering a 47-file Autonomous Brand Operating System: machine-readable JSON schemas (brand_os.json and asset_manifest.json), operational truth firewalls preventing hallucinated Halal or pricing claims, deterministic HTML/CSS social card renderers, and a 12-point self-audit gate calibrated to tropical Singapore.'
+      ],
+      facts: [
+        ['Role', 'Independent Branding Consultant (strategy, visual identity, AI Brand OS)'],
+        ['Identity system', 'Teapot-T wordmark and monogram, Deep Plum (#1E1631), Warm Butter, Dusty Lavender, Persimmon Drop (#FF6A3D)'],
+        ['Deliverables', '4K and SVG logo suite, brass cookie stamp die, 8 HD brand boards, visual brand book PDF, 47-file LLM Brand OS'],
+        ['Client', 'SpillT (Liftea Pte Ltd, Singapore)']
+      ],
+      ctaLabel: 'Open full brand case study',
+      ctaUrl: 'projects/spillt.html',
+      internal: true
     },
     esg: {
       title: 'AI Policy Workbenches',
@@ -1055,6 +1077,66 @@
         logoImg.alt = 'Global Startup Fest ' + data.title;
         if (logoTitle) logoTitle.textContent = data.title;
         if (logoCopy) logoCopy.textContent = data.copy;
+      });
+    });
+  }
+
+  // 10. SpillT Logo Colorway & Stamp Die Switcher (projects/spillt.html)
+  var spilltTabs = document.querySelectorAll('[data-spillt-step]');
+  var spilltImg = document.querySelector('[data-spillt-image]');
+  var spilltFrame = document.querySelector('[data-spillt-frame]');
+  var spilltTitle = document.querySelector('[data-spillt-title]');
+  var spilltCopy = document.querySelector('[data-spillt-copy]');
+
+  var spilltSteps = {
+    butter: {
+      file: 'wordmark-primary.svg',
+      surface: 'is-butter',
+      title: 'Primary wordmark on Warm Butter',
+      copy: 'Deep Plum ink (#1E1631) paired with a single Persimmon drop (#FF6A3D) on Warm Butter (#FAF1DD), anchoring menus, flavour cards, and editorial print.'
+    },
+    lavender: {
+      file: 'wordmark-primary.svg',
+      surface: 'is-lavender',
+      title: 'Primary wordmark on Dusty Lavender',
+      copy: 'High-contrast Deep Plum on Matte Lavender (#C9B6F5) engineered for rigid gifting boxes, iced tea sleeves, and social profile headers.'
+    },
+    plum: {
+      file: 'wordmark-reversed.svg',
+      surface: 'is-plum',
+      title: 'Reversed wordmark on Deep Plum',
+      copy: 'Warm Butter letterforms reversed on roasted Deep Plum (#1E1631) while keeping the Persimmon drop intact for dark drop alerts and deadpan quote cards.'
+    },
+    monogram: {
+      file: 'monogram-primary.svg',
+      surface: 'is-lavender',
+      title: 'Standalone Teapot-T monogram',
+      copy: 'Engineered to hold clean legibility down to 32px circle-cropped avatars, sticker seals, and Phase 2 neighbourhood shophouse blade signage.'
+    },
+    stamp: {
+      file: 'cookie-stamp-die.svg',
+      surface: 'is-cream',
+      title: '1-colour brass cookie stamp die',
+      copy: 'Single-colour vector die with thickened negative channels and minimum 35mm reproduction tolerance so the Teapot-T relief stays crisp after baking.'
+    }
+  };
+
+  if (spilltTabs.length && spilltImg) {
+    var spilltBase = spilltImg.getAttribute('data-asset-base') || '../files/assets/spillt/';
+    spilltTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var step = tab.getAttribute('data-spillt-step');
+        var data = spilltSteps[step];
+        if (!data) return;
+        spilltTabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+        spilltImg.src = spilltBase + data.file;
+        spilltImg.alt = 'SpillT ' + data.title;
+        if (spilltFrame) {
+          spilltFrame.classList.remove('is-butter', 'is-lavender', 'is-plum', 'is-cream');
+          spilltFrame.classList.add(data.surface);
+        }
+        if (spilltTitle) spilltTitle.textContent = data.title;
+        if (spilltCopy) spilltCopy.textContent = data.copy;
       });
     });
   }
