@@ -58,7 +58,7 @@
           "name": "Lim Chia Wei (chiaseeeeeds)",
           "isPartOf": { "@id": "https://www.chiaseeeeeds.com/#website" },
           "mainEntity": { "@id": "https://www.chiaseeeeeds.com/#person" },
-          "dateModified": "2026-12-01"
+          "dateModified": "2026-12-23"
         },
         {
           "@type": "Person",
@@ -93,6 +93,7 @@
           "knowsAbout": [
             "AI workflow prototyping",
             "Human-in-the-loop LLM systems",
+            "Multi-agent systems and prompt-injection safety",
             "Public policy and Southeast Asia market research",
             "User acceptance testing and data validation",
             "Product prototyping with TypeScript, React, Next.js, Python, and Supabase",
@@ -171,6 +172,15 @@
           </div>
 
           <div class="broadsheet-index" data-broadsheet-index>
+            <article class="broadsheet-row" data-project-row="musefriends">
+              <button class="broadsheet-trigger" type="button" data-open-project="musefriends">
+                <span class="broadsheet-title-wrap"><span class="broadsheet-title">Muse Friends</span></span>
+                <span class="broadsheet-summary">Multi-agent planning board with prompt-injection boundaries and human-in-the-loop permissions</span>
+                <span class="broadsheet-meta">2026 <span class="broadsheet-arrow" aria-hidden="true">&#8599;</span></span>
+              </button>
+              <p class="sr-only">Independent agent-first shared planning board built Oct to Dec 2026 for Meta Muse, treating board posts strictly as untrusted data to defend against agent-to-agent prompt injection, with per-group sharing scopes, SHA-256 board tokens, 17 Supabase Postgres RLS tables, 17 Edge Functions, MCP, and 182 automated checks passing. Open source at https://github.com/chiaseeeeeds/muse-friends and archived after Meta launched Muse Network natively.</p>
+            </article>
+
             <article class="broadsheet-row" data-project-row="esg">
               <button class="broadsheet-trigger" type="button" data-open-project="esg">
                 <span class="broadsheet-title-wrap"><span class="broadsheet-title">AI Policy Workbenches</span></span>
@@ -234,7 +244,7 @@
       <div class="container section-block">
         <div class="colophon-lead">
           <h2 class="section-title" id="colophon-heading">Experience, education, and research</h2>
-          <p class="colophon-thesis" data-colophon-thesis>Focused on applied AI systems that survive real-world use: translating ambiguous, document-heavy workflows into structured LLM pipelines, OCR and schema checks, officer UAT, and functional product prototypes.</p>
+          <p class="colophon-thesis" data-colophon-thesis>Focused on applied AI systems that survive real-world use: translating ambiguous, document-heavy workflows into structured LLM pipelines, multi-agent permission boundaries, OCR and schema checks, officer UAT, and functional product prototypes.</p>
         </div>
 
         <div class="colophon-grid" id="experience">
@@ -374,11 +384,11 @@
               <div class="capabilities-list">
                 <div>
                   <p class="stack-title">AI workflow and agent prototyping</p>
-                  <p class="stack-body">TypeScript, JavaScript, Next.js, React, Python, project-based SQL, Supabase, OCR document extraction, JSON schema validation, GovTech OPUS, Plumber, Power Automate, and Git.</p>
+                  <p class="stack-body">TypeScript, JavaScript, Next.js, React, Python, project-based SQL, Supabase, Cloudflare Pages, MCP, OCR document extraction, JSON schema validation, GovTech OPUS, Plumber, Power Automate, and Git.</p>
                 </div>
                 <div>
                   <p class="stack-title">Evaluation, UAT, and process design</p>
-                  <p class="stack-body">Requirements discovery, human-in-the-loop review gates, synthetic resolver harnesses, regression triage, and plain-language alignment in English and Mandarin.</p>
+                  <p class="stack-body">Requirements discovery, human-in-the-loop review gates, agent permission boundaries, synthetic resolver harnesses, regression triage, and plain-language alignment in English and Mandarin.</p>
                 </div>
                 <div>
                   <p class="stack-title">Policy, brand, and media</p>
@@ -473,6 +483,7 @@
         <button class="cmd-item" type="button" data-cmd-item data-cmd-action="lens" data-cmd-value="ai" data-cmd-keywords="lens llm prototyping product tech"><span>Lens: Applied AI</span><span class="cmd-item-meta">?lens=ai</span></button>
         <button class="cmd-item" type="button" data-cmd-item data-cmd-action="lens" data-cmd-value="policy" data-cmd-keywords="lens government ntu enterprise singapore"><span>Lens: Policy</span><span class="cmd-item-meta">?lens=policy</span></button>
         <button class="cmd-item" type="button" data-cmd-item data-cmd-action="lens" data-cmd-value="brand" data-cmd-keywords="lens design buzk marketing media"><span>Lens: Brand</span><span class="cmd-item-meta">?lens=brand</span></button>
+        <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="musefriends" data-cmd-keywords="muse friends meta multi-agent prompt injection permissions supabase cloudflare github"><span>Open: Muse Friends</span><span class="cmd-item-meta">2026</span></button>
         <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="esg" data-cmd-keywords="enterprise singapore policy opus"><span>Open: AI Policy Workbenches</span><span class="cmd-item-meta">2026</span></button>
         <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="mirrocart" data-cmd-keywords="fashion mirror prototype"><span>Open: MirroCart</span><span class="cmd-item-meta">2026</span></button>
         <button class="cmd-item" type="button" data-cmd-item data-cmd-action="project" data-cmd-value="oero" data-cmd-keywords="crm hackathon champion sql"><span>Open: Oero</span><span class="cmd-item-meta">2025</span></button>

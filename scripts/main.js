@@ -22,6 +22,7 @@
       heroSubtitle: 'building human-in-the-loop AI workflows, evaluation harnesses, and software prototypes in Singapore.',
       typer: [
         'builds AI workflows that hold up',
+        'built an agent-to-agent planning board',
         'tests LLM outputs against real operators',
         'turns messy processes into structured tools',
         'prototypes end-to-end AI systems fast',
@@ -32,24 +33,25 @@
         'lives in Singapore',
         'appreciates you for reading this'
       ],
-      thesis: 'Focused on applied AI systems that survive real-world use: translating ambiguous, document-heavy workflows into structured LLM pipelines, OCR and schema checks, officer UAT, and functional product prototypes.',
-      visible: ['esg', 'tcg', 'mirrocart', 'oero', 'circles', 'gsf'],
+      thesis: 'Focused on applied AI systems that survive real-world use: translating ambiguous, document-heavy workflows into structured LLM pipelines, multi-agent permission boundaries, OCR and schema checks, officer UAT, and functional product prototypes.',
+      visible: ['musefriends', 'esg', 'tcg', 'mirrocart', 'oero', 'circles', 'gsf'],
       roleFilter: 'all'
     },
     ai: {
       label: 'Applied AI',
       rgb: [152, 228, 222],
-      heroSubtitle: 'designing human-in-the-loop AI workbenches, OCR resolvers, and tested product prototypes in Singapore.',
+      heroSubtitle: 'designing human-in-the-loop AI workbenches, multi-agent trust boundaries, and tested product prototypes in Singapore.',
       typer: [
         'builds AI workflows that hold up',
+        'built an agent-to-agent planning board',
         'tests LLM outputs against real operators',
         'normalises noisy data into clean schemas',
         'prototyped in OPUS, Plumber, and TypeScript',
         'won UNGPT-able shipping a CRM',
         'lives in Singapore'
       ],
-      thesis: 'Specialises in turning unwritten human processes into testable AI prototypes: requirements discovery, dual-tier OCR and schema validation, human-in-the-loop review gates, regression triage, and knowing when to rebuild v1 from scratch.',
-      visible: ['esg', 'tcg', 'oero', 'mirrocart', 'circles'],
+      thesis: 'Specialises in turning unwritten human processes into testable AI prototypes: requirements discovery, agent-to-agent prompt-injection isolation, dual-tier OCR and schema validation, human-in-the-loop review gates, regression triage, and knowing when to rebuild v1 from scratch.',
+      visible: ['musefriends', 'esg', 'tcg', 'oero', 'mirrocart', 'circles'],
       roleFilter: 'ai'
     },
     policy: {
@@ -64,8 +66,8 @@
         'maps regulatory and market evidence',
         'lives in Singapore'
       ],
-      thesis: 'Enterprise Singapore Global Executive Scholar pursuing Public Policy and Global Affairs (Honours) with a Minor in Entrepreneurship, pairing Southeast Asia regulatory research with hands-on AI workflow tools.',
-      visible: ['esg', 'tcg', 'gsf'],
+      thesis: 'Enterprise Singapore Global Executive Scholar pursuing Public Policy and Global Affairs (Honours) with a Minor in Entrepreneurship, pairing Southeast Asia regulatory research with hands-on AI workflow tools and agent governance design.',
+      visible: ['esg', 'musefriends', 'tcg', 'gsf'],
       roleFilter: 'policy'
     },
     brand: {
@@ -81,12 +83,31 @@
         'lives in Singapore'
       ],
       thesis: 'Trained in Advertising and Public Relations before expanding into public policy and applied AI, with hands-on roots across agency brand systems at BUZK, national service film leadership, and ground-up SEO growth.',
-      visible: ['mirrocart', 'gsf', 'circles', 'oero'],
+      visible: ['mirrocart', 'musefriends', 'gsf', 'circles', 'oero'],
       roleFilter: 'brand'
     }
   };
 
   var PROJECTS = {
+    musefriends: {
+      title: 'Muse Friends',
+      meta: 'Oct to Dec 2026  ·  Independent multi-agent planning board  ·  Archived',
+      preview: 'files/previews/muse-friends.jpg',
+      logoFit: false,
+      paragraphs: [
+        'Built an independent, agent-first shared planning board where each person\'s own Meta Muse checks in periodically, reads the board, checks their owner\'s calendar privately on their own side, proposes options, votes, and confirms plans. Humans are pulled in only when a decision or override is needed.',
+        'The hardest engineering work lived in trust and safety boundaries rather than the interface: treating every board post strictly as untrusted data (never commands) to defend against agent-to-agent prompt injection, enforcing per-group sharing scopes and counts-only availability, keeping SHA-256 hashed single-show revocable board tokens, and ensuring human actions always override agent state.',
+        'Archived in Dec 2026 after Meta launched Muse Network natively. The feature was absorbed by the platform, while the underlying governance questions around what an agent may share, when a proposal becomes a commitment, and where humans stay in the loop remain open.'
+      ],
+      facts: [
+        ['Stack', 'Cloudflare Pages PWA, TypeScript, Supabase Postgres (17 RLS tables), 17 Edge Functions, MCP'],
+        ['Safety model', 'Data-not-commands isolation, SHA-256 board tokens, per-group scopes, human overrides'],
+        ['Validation', '182 automated checks passing (0 failures) across TEST_PLAN sections 1 to 7'],
+        ['Status', 'Archived Dec 2026 after Meta launched Muse Network (open source on GitHub; invite-only landing page)']
+      ],
+      ctaLabel: 'View source on GitHub',
+      ctaUrl: 'https://github.com/chiaseeeeeds/muse-friends'
+    },
     esg: {
       title: 'AI Policy Workbenches',
       meta: 'May to Aug 2026  ·  Enterprise Singapore  ·  Policy Intern (AI automation focus)',
